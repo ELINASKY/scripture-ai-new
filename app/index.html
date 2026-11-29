@@ -62,7 +62,7 @@ kbd{background:#252b37;border:1px solid var(--line);border-radius:3px;padding:0 
 .dtabs{display:flex;background:#141820;border-bottom:1px solid #000}
 .dtabs button{border:0;border-radius:0;background:transparent;color:var(--mute);padding:8px 11px;border-bottom:3px solid transparent;font-weight:600}
 .dtabs button.on{color:#fff;background:#1d222c;border-bottom-color:var(--blue);filter:none}
-.dtabs button[data-tab=scr].on{border-bottom-color:var(--blue)}.dtabs button[data-tab=songs].on{border-bottom-color:var(--purple)}.dtabs button[data-tab=svc].on{border-bottom-color:var(--teal)}.dtabs button[data-tab=titles].on{border-bottom-color:var(--orange)}.dtabs button[data-tab=pl].on{border-bottom-color:var(--green)}
+.dtabs button[data-tab=scr].on{border-bottom-color:var(--blue)}.dtabs button[data-tab=bible].on{border-bottom-color:var(--orange)}.dtabs button[data-tab=songs].on{border-bottom-color:var(--purple)}.dtabs button[data-tab=svc].on{border-bottom-color:var(--teal)}.dtabs button[data-tab=titles].on{border-bottom-color:var(--orange)}.dtabs button[data-tab=pl].on{border-bottom-color:var(--green)}
 .pane{overflow:auto;min-height:0}.pane[hidden]{display:none}
 .pane section{padding:9px 11px;border-bottom:1px solid var(--line)}
 .pane h2{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin:0 0 8px}
@@ -150,6 +150,8 @@ body[data-max=audio] .strip{width:110px}
 .monl{margin-left:auto;margin-right:8px;display:flex;gap:6px;align-items:center;font-weight:400}.monl select{max-width:150px;padding:2px 6px;font-size:11px}.monl label{color:var(--txt);font-size:11px}
 .sbt .pfl.on{background:linear-gradient(#38e07a,#1fa352);color:#04210f;border-color:#6cf0a0}
 .filemenu{position:relative}.drop-menu{position:absolute;top:34px;left:0;background:#1c212b;border:1px solid #4a566c;border-radius:6px;z-index:30;min-width:260px;display:flex;flex-direction:column;box-shadow:0 10px 30px #000}.drop-menu[hidden]{display:none}.drop-menu button{text-align:left;border:0;border-radius:0;background:transparent;padding:9px 14px}.drop-menu button:hover{background:#1f4a8a;filter:none}#projName{max-width:200px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bbrowse{display:flex;gap:10px;margin-top:10px}.bbooks{width:150px;flex:none;max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:#12161d}.bkh{position:sticky;top:0;background:#1b2230;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px}.bk{padding:5px 10px;cursor:pointer}.bk:hover{background:#243148}.bk.on{background:#1f4a8a;font-weight:600}.bmain{flex:1;min-width:0}.bktitle{font-weight:600;margin-bottom:6px}.ngrid{display:flex;flex-wrap:wrap;gap:4px}.ngrid .num{min-width:34px;padding:4px 6px}.ngrid .num.on{background:var(--blue);border-color:var(--blue);color:#fff}#vsList{max-height:300px;overflow:auto;margin-top:4px}.vrow{padding:5px 8px;border-radius:4px;cursor:pointer;border-bottom:1px solid #1d2430}.vrow:hover{background:#1c2636}.vrow.on{background:#1f4a8a}.vrow b{color:var(--teal);margin-right:6px}
+.sug{max-height:230px;overflow:auto}
 </style>
 </head>
 <body>
@@ -190,7 +192,7 @@ body[data-max=audio] .strip{width:110px}
   <div class="split v" id="spV" data-split="v" title="Drag to resize the mixer and the presentation panel. Double-click to reset"></div>
   <aside class="right">
     <div class="dock">
-      <div class="dtabs"><button data-tab="scr" class="on">Scripture</button><button data-tab="songs">Songs</button><button data-tab="svc">Service</button><button data-tab="titles">Titles</button><button data-tab="pl">Playlist</button><button class="xp" data-xp="dock" title="Expand this section (Esc to go back)" style="margin-left:auto">⤢</button></div>
+      <div class="dtabs"><button data-tab="scr" class="on">Live</button><button data-tab="bible">Scriptures</button><button data-tab="songs">Songs</button><button data-tab="svc">Service</button><button data-tab="titles">Titles</button><button data-tab="pl">Playlist</button><button class="xp" data-xp="dock" title="Expand this section (Esc to go back)" style="margin-left:auto">⤢</button></div>
       <div class="pane" data-pane="scr"><section>
       <h2>Verse and lyrics output</h2>
       <div id="previewWrap"><div id="preview" class="screen"></div></div>
@@ -225,14 +227,12 @@ body[data-max=audio] .strip{width:110px}
     </section><section>
       <h2>Detected scripture</h2>
       <div id="dets"><div class="empty">Nothing detected yet. Start listening or type a test sentence above.</div></div>
-    </section><section>
-      <h2>Find a verse by hand</h2>
-      <div class="row" style="margin-top:0">
-        <input id="go" type="text" placeholder="John 3:16, Psalm 23, or type a book name and press Tab">
-        <button id="goBtn">Show</button>
-      </div>
-      <div id="goSug" class="sug" hidden></div><div id="goPrev" class="note" style="margin-top:6px"></div><div id="goMsg" style="color:var(--mute);margin-top:8px"></div>
-      
+    </section></div>
+      <div class="pane" data-pane="bible" hidden><section>
+      <h2>Scriptures</h2>
+      <div class="row" style="margin-top:0"><input id="go" type="text" placeholder="Type the first letters of a book (m…) or a verse such as John 3:16" autocomplete="off"><button id="goBtn">Show</button></div>
+      <div id="goSug" class="sug" hidden></div><div id="goPrev" class="note" style="margin-top:6px"></div><div id="goMsg" style="color:var(--mute);margin-top:6px"></div>
+      <div class="bbrowse"><div id="bkList" class="bbooks"></div><div class="bmain"><div id="bkTitle" class="bktitle"></div><div id="chGrid" class="ngrid"></div><div id="vsList"></div></div></div>
     </section></div>
       <div class="pane" data-pane="songs" hidden><section>
       <h2>Songs &amp; slides</h2>
@@ -242,6 +242,8 @@ body[data-max=audio] .strip{width:110px}
         <textarea id="fText" rows="9" placeholder="Type the lyrics or text. Leave a blank line between slides."></textarea>
         <div class="row"><button id="fSave" class="primary">Save</button><button id="fCancel">Cancel</button></div>
       </div>
+      <div class="row"><span id="hymnStat" class="note" style="flex:1"></span><button id="hymnBtn">Install hymns…</button></div>
+      <div class="row" style="margin-top:6px"><label>Show <select id="libFilter"><option value="all">All songs and hymns</option><option value="mine">My songs and slides</option><option value="hymn">Hymns</option></select></label></div>
       <div id="libList"></div>
       <div class="row"><button id="libExport">Export backup</button><button id="libImport">Import backup</button><input id="libFile" type="file" accept="application/json" hidden></div>
     </section></div>
@@ -372,6 +374,7 @@ body[data-max=audio] .strip{width:110px}
   <label class="fld">Accent colour<input type="color" id="tlColor" value="#4da3ff" style="height:34px;padding:2px;width:90px"></label>
   </div><div class="df"><button data-close>Cancel</button><button id="tlSave" class="primary">Save</button></div></div></div>
 <div class="modal" id="restoreModal" hidden><div class="dlg" style="width:min(520px,96vw)"><div class="dh">Welcome back</div><div class="dbody"><p id="restoreMsg" style="margin:0"></p></div><div class="df"><button id="restoreNo">Start fresh</button><button id="restoreYes" class="primary">Restore</button></div></div></div>
+<div class="modal" id="hymnModal" hidden><div class="dlg" style="width:min(560px,96vw)"><div class="dh">Install the hymn library?</div><div class="dbody"><p style="margin:0 0 8px">Scripture AI can install about <b>600 public-domain hymns</b> (for example Amazing Grace, Abide With Me and A Mighty Fortress), so you can search them by title or by words and put them on the screen. They work without internet.</p><p class="note" style="margin:0">Only hymns that are in the public domain are included. Newer songs that are still under copyright are not. You can install or remove the library at any time in the Songs tab.</p></div><div class="df"><button id="hymnNo">Not now</button><button id="hymnYes" class="primary">Install hymns</button></div></div></div>
 <div id="toast"></div>
 
 <script src="scripture.js"></script>
@@ -636,7 +639,7 @@ $("#goBtn").onclick = go; $("#go").onkeydown = (e) => { if (e.key === "Enter") g
 /* ---------- songs & slides (saved in this browser; use Export backup to keep a copy) ---------- */
 let lib = []; try { lib = JSON.parse(localStorage.getItem("sai-lib")) || []; } catch (e) {}
 let editId = null;
-const saveLib = () => { try { localStorage.setItem("sai-lib", JSON.stringify(lib)); } catch (e) { toast("Could not save in this browser. Use Export backup."); } };
+const saveLib = () => { try { localStorage.setItem("sai-lib", JSON.stringify(lib.filter((x) => !x.h))); } catch (e) { toast("Could not save in this browser. Use Export backup."); } };
 const slidesOf = (it) => it.text.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
 function showSlide(it, i) {
   const sl = slidesOf(it); if (!sl.length) return;
@@ -645,18 +648,20 @@ function showSlide(it, i) {
 function renderLib() {
   fillPick();
   const q = $("#libQ").value.toLowerCase(), box = $("#libList");
-  const items = lib.filter((it) => !q || (it.title + " " + it.text).toLowerCase().includes(q)).sort((a, b) => a.title.localeCompare(b.title));
+  const flt = $("#libFilter") ? $("#libFilter").value : "all";
+  const all = lib.filter((it) => (flt === "all" || (flt === "hymn" ? it.h : !it.h)) && (!q || (it.title + " " + (it.author || "") + " " + it.text).toLowerCase().includes(q))).sort((a, b) => a.title.localeCompare(b.title));
+  const CAP = 60, items = all.length > CAP ? all.slice(0, CAP) : all;
   if (!items.length) { box.innerHTML = '<div class="empty">' + (lib.length ? "No matches." : "No songs or slides yet. Click + New.") + "</div>"; return; }
-  box.innerHTML = items.map((it) => {
+  box.innerHTML = (all.length > CAP ? `<div class="note" style="margin-top:8px">Showing the first ${CAP} of ${all.length.toLocaleString()}. Type in the search box to narrow the list.</div>` : "") + items.map((it) => {
     const sl = slidesOf(it), live = S.deck && S.deck.id === it.id;
-    return `<div class="card${live ? " shown" : ""}" style="margin-top:8px"><b>${esc(it.title)}</b><span class="badge">${esc(it.type)} · ${sl.length} slide${sl.length === 1 ? "" : "s"}</span>
-      <div class="row" style="margin-top:6px"><button class="primary" data-a="show" data-id="${it.id}">Show</button><button data-a="edit" data-id="${it.id}">Edit</button><button data-a="del" data-id="${it.id}">Delete</button></div>
+    return `<div class="card${live ? " shown" : ""}" style="margin-top:8px"><b>${esc(it.title)}</b><span class="badge">${esc(it.type)} · ${sl.length} slide${sl.length === 1 ? "" : "s"}</span>${it.author ? `<span class="note"> · ${esc(it.author)}</span>` : ""}
+      <div class="row" style="margin-top:6px"><button class="primary" data-a="show" data-id="${it.id}">Show</button><button data-a="edit" data-id="${it.id}">${it.h ? "Edit a copy" : "Edit"}</button>${it.h ? "" : `<button data-a="del" data-id="${it.id}">Delete</button>`}</div>
       ${live ? `<div class="row">${sl.map((x, i) => `<button data-a="slide" data-id="${it.id}" data-i="${i}" title="${esc(x.slice(0, 60))}"${i === S.deck.i ? ' class="primary"' : ""}>${i + 1}</button>`).join("")}</div>` : ""}</div>`;
   }).join("");
 }
 function openForm(it) {
-  editId = it ? it.id : null; $("#libForm").hidden = false;
-  $("#fTitle").value = it ? it.title : ""; $("#fText").value = it ? it.text : ""; $("#fType").value = it ? it.type : "Song"; $("#fTitle").focus();
+  editId = it && !it.h ? it.id : null; $("#libForm").hidden = false; // a hymn is never changed itself: editing makes your own copy
+  $("#fTitle").value = it ? it.title + (it.h ? " (my copy)" : "") : ""; $("#fText").value = it ? it.text : ""; $("#fType").value = it && it.type !== "Hymn" ? it.type : "Song"; $("#fTitle").focus();
 }
 $("#libNew").onclick = () => openForm(null);
 $("#fCancel").onclick = () => ($("#libForm").hidden = true);
@@ -683,7 +688,7 @@ $("#libList").addEventListener("click", (ev) => {
 });
 $("#libExport").onclick = () => {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(lib, null, 1)], { type: "application/json" }));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(lib.filter((x) => !x.h), null, 1)], { type: "application/json" }));
   a.download = "scripture-ai-library.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
 $("#libImport").onclick = () => $("#libFile").click();
@@ -1545,7 +1550,8 @@ async function startStream() {
     let j; try { j = await (await fetch("/stream/status")).json(); } catch (e) { return; }
     if (!j.running) return stopStream(true, j.error);
     const sp = /speed=\s*([\d.]+)x/.exec(j.last), slow = sp && +sp[1] < 0.9;
-    $("#sStream").innerHTML = `<b class="live">● LIVE ${mmss(j.seconds * 1000)}</b> · ${s.n} destination${s.n > 1 ? "s" : ""}${sp ? " · speed " + sp[1] + "x" : ""}${slow ? " ⚠ too slow for this connection, lower the bitrate" : ""}${j.error ? " ⚠ " + esc(j.error.slice(0, 90)) : ""}`;
+    const ds = j.dests || [], word = { connecting: "connecting…", retrying: "reconnecting…", failed: "could not connect, check the stream key" }, bad = ds.map((d, i) => ({ d, i })).filter((x) => x.d.state !== "live"), rec = ds.reduce((n, d) => n + (d.reconnects || 0), 0), dnote = bad.length ? " · ⚠ " + bad.map((x) => `destination ${x.i + 1} ${word[x.d.state] || ""}`).join(", ") : "";
+    $("#sStream").innerHTML = `<b class="live">● LIVE ${mmss(j.seconds * 1000)}</b> · ${s.n} destination${s.n > 1 ? "s" : ""}${sp ? " · speed " + sp[1] + "x" : ""}${slow ? " ⚠ too slow for this PC or connection, lower the bitrate" : ""}${dnote}${rec ? " · reconnected " + rec + "×" : ""}${j.error && !bad.length ? " ⚠ " + esc(j.error.slice(0, 90)) : ""}`;
   }, 1000);
 }
 async function stopStream(failed, why) {
@@ -1801,7 +1807,7 @@ renderBgGrid();
 const BOOK_ABBR = { 1: "ge gn", 2: "ex exo", 3: "le lv", 4: "nu nm nb", 5: "dt de", 6: "jsh jos", 7: "jdg jg", 8: "ru rth", 9: "1sa 1sm", 10: "2sa 2sm", 11: "1ki 1kg", 12: "2ki 2kg", 13: "1ch 1chr", 14: "2ch 2chr", 15: "ezr", 16: "ne", 17: "es est", 18: "jb", 19: "ps psa pss pslm", 20: "pr prv pro", 21: "ec ecc qoh", 22: "sos ss song sng", 23: "is isa", 24: "je jr", 25: "la", 26: "eze ezk", 27: "da dn", 28: "ho", 29: "joe jl", 30: "am", 31: "ob", 32: "jnh jon", 33: "mi", 34: "na", 35: "hab hb", 36: "zep zp", 37: "hag hg", 38: "zec zc", 39: "mal ml", 40: "mt mat", 41: "mk mr mrk", 42: "lk lu luk", 43: "jn jhn joh", 44: "ac act", 45: "ro rm rom", 46: "1co 1cor", 47: "2co 2cor", 48: "ga gal", 49: "ep eph", 50: "php pp phi phil", 51: "col", 52: "1th 1thes", 53: "2th 2thes", 54: "1ti 1tm", 55: "2ti 2tm", 56: "tit ti", 57: "phm philem", 58: "he heb", 59: "jas jm", 60: "1pe 1pt", 61: "2pe 2pt", 62: "1jn 1jo 1joh", 63: "2jn 2jo", 64: "3jn 3jo", 65: "jud jd", 66: "re rev rv" };
 const nz = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const BOOK_KEYS = ScriptureAI.BOOKS.map((b) => ({ b, keys: [...new Set([nz(b.name), ...b.aliases.map(nz), ...(BOOK_ABBR[b.id] || "").split(" ").filter(Boolean)])] }));
-function bookMatches(q) { const n = nz(q); if (!n) return []; const ex = [], pre = []; for (const { b, keys } of BOOK_KEYS) { if (keys.includes(n)) ex.push(b); else if (keys.some((k) => k.startsWith(n))) pre.push(b); } return [...ex, ...pre]; }
+function bookMatches(q) { const n = nz(q); if (!n) return []; const ex = [], pre = []; for (const { b, keys } of BOOK_KEYS) { if (keys.includes(n)) ex.push(b); else if (keys.some((k) => k.startsWith(n))) pre.push(b); } pre.sort((a, b) => a.name.localeCompare(b.name)); return [...ex, ...pre]; }
 function splitTyped(t) { const m = /^\s*([1-3]?\s*[A-Za-z][A-Za-z .]*?)\s*([0-9][0-9\s:.\-,vV]*)?$/.exec(t) || /^\s*([1-3]\s*[A-Za-z][A-Za-z .]*?)\s*([0-9][0-9\s:.\-]*)?$/.exec(t); return m ? { book: m[1].trim(), rest: (m[2] || "").trim() } : null; }
 function resolveNumbers(book, rest) { // "3 16", "3:16", "3.16-18", or squeezed "316"
   const nums = rest.split(/[^0-9]+/).filter(Boolean).map(Number); if (!nums.length) return null;
@@ -1816,7 +1822,7 @@ function typedUpdate() {
   const t = $("#go").value, p = splitTyped(t); sugList = []; $("#goPrev").textContent = "";
   if (!p) { renderSug(); return; }
   const ms = bookMatches(p.book);
-  if (!p.rest) { sugList = ms.slice(0, 8); sugIdx = Math.min(sugIdx, Math.max(0, sugList.length - 1)); renderSug(); if (ms.length === 1) $("#goPrev").textContent = `${ms[0].name} · type the chapter and verse, for example 3:16`; return; }
+  if (!p.rest) { sugList = ms.slice(0, 70); sugIdx = Math.min(sugIdx, Math.max(0, sugList.length - 1)); renderSug(); if (ms.length === 1) $("#goPrev").textContent = `${ms[0].name} · type the chapter and verse, for example 3:16`; return; }
   renderSug(); const book = ms[0]; if (!book) return; const r = resolveNumbers(book, p.rest);
   if (r) { const vs = bible.getPassage(book.id, r.c, r.vs, r.ve || r.vs).slice(0, 2); $("#goPrev").textContent = `${formatRef(book.id, r.c, r.vs, r.ve)}${vs.length ? " · " + vs.map((v) => v.text).join(" ").slice(0, 160) : ""}`; }
   else $("#goPrev").textContent = `${book.name} has ${book.chapters} chapter${book.chapters === 1 ? "" : "s"}.`;
@@ -1972,7 +1978,7 @@ async function loadProject(p, info = {}) {
   if (p.monitor) { Object.assign(MON, p.monitor); applyMonitor(); } if (p.voice) { Object.assign(VC, p.voice); try { localStorage.setItem("sai-voice", JSON.stringify(VC)); } catch (e) {} }
   if (p.ndi && DESK) { const was = { pgm: NC.pgm.on, pre: NC.pre.on }; NC = Object.assign(NC, p.ndi); saveNC(); if (was.pgm !== NC.pgm.on) ndiApply("program"); if (was.pre !== NC.pre.on) ndiApply("presentation"); }
   const pr = p.presentation; if (pr) { S.style = pr.style || S.style; $("#style").value = S.style; if (pr.bgc) { S.bg = pr.bgc; $("#bg").value = pr.bgc; } if (pr.auto !== undefined) { S.auto = pr.auto; $("#auto").checked = pr.auto; }
-    try { localStorage.setItem("sai-lib", JSON.stringify(pr.songs || [])); localStorage.setItem("sai-plan", JSON.stringify(pr.plan || [])); } catch (e) {} lib = pr.songs || []; plan = pr.plan || []; planAt = -1; renderLib(); renderPlan(); if (pr.ver && bibles[pr.ver]) useBible(pr.ver); }
+    try { localStorage.setItem("sai-lib", JSON.stringify(pr.songs || [])); localStorage.setItem("sai-plan", JSON.stringify(pr.plan || [])); } catch (e) {} lib = (pr.songs || []).filter((x) => !x.h); if (HYMN && HYMN.state === "yes") loadHymns().catch(() => {}); plan = pr.plan || []; planAt = -1; renderLib(); renderPlan(); if (pr.ver && bibles[pr.ver]) useBible(pr.ver); }
   audioInit(); await M.ready; if (p.master) { M.mixP = p.master.p ?? 80; M.mutedMaster = !!p.master.muted; setMasterFader(); if (p.master.fx && M.master) { M.master.fx = p.master.fx; M.master.apply(); } renderStrips(); }
   const made = [];
   for (let i = 0; i < (p.inputs || []).length; i++) {
@@ -2091,6 +2097,69 @@ function renderAliases() { $("#aliasBox").innerHTML = ScriptureAI.BOOKS.map((b) 
 $("#aliasSave").onclick = () => { const next = {}; document.querySelectorAll("#aliasBox input").forEach((i) => { const l = i.value.split(",").map((x) => x.trim()).filter(Boolean); if (l.length) next[i.dataset.b] = l; }); UA = next; try { localStorage.setItem("sai-aliases", JSON.stringify(UA)); } catch (e) {} applyUserAliases(); toast("Book names saved. They work in the verse box and in detection.", 4000); };
 function fillLang() { renderTr(); renderAliases(); }
 M.aliases = { apply: applyUserAliases, get: () => UA };
+
+
+/* ---------- Scriptures tab: books at the side, chapters, verses ---------- */
+const BK = { b: 0, c: 0, sel: 0 };
+const OT_END = 39;
+function renderBooks(typed) {
+  const f = (typed || "").trim().toLowerCase(), letters = /^[a-z0-9 ]+$/.test(f) && !/\d\s*$/.test(f.replace(/^[1-3]\s*/, "")), box = $("#bkList"); let html = "", last = "";
+  const list = ScriptureAI.BOOKS.filter((b) => !letters || !f || bookMatches(f).some((m) => m.id === b.id));
+  for (const b of list) { const g = b.id <= OT_END ? "Old Testament" : "New Testament"; if (g !== last) { html += `<div class="bkh">${g}</div>`; last = g; } html += `<div class="bk${b.id === BK.b ? " on" : ""}" data-id="${b.id}">${esc(b.name)}</div>`; }
+  box.innerHTML = html || '<div class="note" style="padding:8px">No book starts with those letters.</div>';
+  const on = box.querySelector(".bk.on"); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
+}
+function renderChapters() {
+  const b = BK.b && ScriptureAI.BOOKS[BK.b - 1]; $("#bkTitle").textContent = b ? `${b.name} · ${b.chapters} chapter${b.chapters === 1 ? "" : "s"}` : "Choose a book on the left, or type its first letters above.";
+  $("#chGrid").innerHTML = b ? Array.from({ length: b.chapters }, (_, i) => `<button class="num${i + 1 === BK.c ? " on" : ""}" data-c="${i + 1}">${i + 1}</button>`).join("") : "";
+}
+function renderVerses() {
+  const box = $("#vsList"); if (!BK.b || !BK.c) { box.innerHTML = ""; return; }
+  const vs = bible.getPassage(BK.b, BK.c, 1, 400);
+  box.innerHTML = `<div class="row" style="margin:6px 0"><button id="chAll">Show whole chapter</button><span class="note">Click a verse to put it on screen. Shift+click another verse to show a range.</span></div>` + vs.map((v) => `<div class="vrow${BK.sel === v.verse ? " on" : ""}" data-v="${v.verse}"><b>${v.verse}</b> ${esc(v.text)}</div>`).join("");
+}
+function browserSet(b, c, v) { BK.b = b; BK.c = c || 0; BK.sel = v || 0; renderBooks($("#go").value && /^[a-z ]+$/i.test($("#go").value) ? $("#go").value : ""); renderChapters(); renderVerses(); const on = $("#vsList .vrow.on"); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" }); }
+$("#bkList").addEventListener("click", (e) => { const d = e.target.closest(".bk"); if (!d) return; BK.b = +d.dataset.id; BK.c = 0; BK.sel = 0; $("#go").value = ""; sugList = []; renderSug(); renderBooks(""); renderChapters(); renderVerses(); });
+$("#chGrid").addEventListener("click", (e) => { const d = e.target.closest(".num"); if (!d) return; BK.c = +d.dataset.c; BK.sel = 0; renderChapters(); renderVerses(); });
+$("#vsList").addEventListener("click", (e) => {
+  if (e.target.closest("#chAll")) return show(BK.b, BK.c, undefined, undefined);
+  const d = e.target.closest(".vrow"); if (!d) return; const v = +d.dataset.v;
+  if (e.shiftKey && BK.sel && BK.sel !== v) show(BK.b, BK.c, Math.min(BK.sel, v), Math.max(BK.sel, v)); else show(BK.b, BK.c, v, v);
+  BK.sel = v; renderVerses();
+});
+{ const _show = show; show = function () { const r = _show.apply(this, arguments); try { browserSet(arguments[0], arguments[1], arguments[2]); } catch (e) {} return r; }; }
+// typing letters in the search box also narrows the book list at the side
+const _typedUpdate = typedUpdate; typedUpdate = function () { _typedUpdate(); const t = $("#go").value.trim(); renderBooks(/^[a-z .]*$/i.test(t) ? t : ""); };
+$("#go").addEventListener("focus", () => { if (!$("#go").value) { sugList = []; renderSug(); } });
+document.querySelector('.dtabs [data-tab=bible]').addEventListener("click", () => setTimeout(() => $("#go").focus(), 60));
+renderBooks(""); renderChapters();
+
+/* ---------- hymn library: public-domain hymns that ship with the app ---------- */
+let HYMN = { state: "", n: 0 }; try { HYMN.state = localStorage.getItem("sai-hymns") || ""; } catch (e) {}
+const setHymnState = (s) => { HYMN.state = s; try { localStorage.setItem("sai-hymns", s); } catch (e) {} };
+let hymnLoading = null;
+function hymnStatus() {
+  $("#hymnStat").textContent = HYMN.state === "yes" ? `${HYMN.n.toLocaleString()} public-domain hymns are installed.` : "The hymn library (about 600 public-domain hymns) is not installed.";
+  $("#hymnBtn").textContent = HYMN.state === "yes" ? "Remove hymns" : "Install hymns…";
+}
+async function loadHymns() {
+  if (hymnLoading) return hymnLoading;
+  return (hymnLoading = (async () => {
+    const list = await (await fetch("hymns.json")).json(); lib = lib.filter((x) => !x.h);
+    for (const h of list) lib.push({ id: h.id, title: h.title, type: "Hymn", text: h.text, h: 1, author: h.author || "", year: h.year || "", src: h.src || "" });
+    HYMN.n = list.length; hymnLoading = null; hymnStatus(); renderLib(); return list.length;
+  })());
+}
+async function installHymns() { try { const n = await loadHymns(); setHymnState("yes"); hymnStatus(); toast(`Installed ${n.toLocaleString()} hymns. Search them in the Songs tab.`, 6000); document.querySelector('.dtabs [data-tab=songs]').click(); } catch (e) { hymnLoading = null; toast("The hymn library could not be loaded: " + (e.message || e), 8000); } }
+function removeHymns() { lib = lib.filter((x) => !x.h); setHymnState("removed"); HYMN.n = 0; hymnStatus(); renderLib(); toast("The hymns were removed. Your own songs were not touched.", 5000); }
+$("#hymnBtn").onclick = () => (HYMN.state === "yes" ? (confirm("Remove the hymn library? Your own songs are kept.") && removeHymns()) : installHymns());
+$("#hymnYes").onclick = () => { closeModals(); installHymns(); };
+$("#hymnNo").onclick = () => { closeModals(); setHymnState("later"); toast("You can install the hymns any time from the Songs tab.", 5000); };
+$("#libFilter").onchange = renderLib;
+M.hymns = { install: installHymns, remove: removeHymns, state: () => HYMN.state, count: () => lib.filter((x) => x.h).length };
+hymnStatus();
+if (HYMN.state === "yes") loadHymns().catch(() => {});
+else if (HYMN.state === "" && !/e2e/.test(location.search)) setTimeout(() => { if (!document.querySelector(".modal:not([hidden])")) openModal("#hymnModal"); }, 2500);
 
 /* ---------- online / offline indicator ---------- */
 
