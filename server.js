@@ -13,33 +13,86 @@ const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".
 function start(root, preferredPort = 8765, opts = {}) {
   let last = null; const clients = new Set();
   // ---- streaming: the page sends WebM chunks, FFmpeg re-encodes to H.264/AAC and pushes to every destination ----
-  let ff = null, info = { running: false, t0: 0, last: "", error: "" }, urls = [];
+  let ff = null, relays = [], info = { running: false, t0: 0, last: "", error: "" }, urls = [];
   const mask = (line) => urls.reduce((l, u) => l.split(u).join("[stream]"), line);
+  // a small log (keys are hidden) that helps find the cause when a stream is unstable
+  const logPath = path.join(opts.dataDir || require("os").tmpdir(), "stream-log.txt"); let statN = 0;
+  function logLine(t) { try { if (fs.existsSync(logPath) && fs.statSync(logPath).size > 400000) fs.renameSync(logPath, logPath + ".old"); fs.appendFileSync(logPath, new Date().toISOString().slice(11, 23) + " " + t + "\n"); } catch (e) {} }
+  /* Streaming works in two stages so that a network problem can never disturb the picture:
+     1. one steady encoder turns what the page sends into H.264 + AAC (MPEG-TS) on a local pipe;
+     2. a small sender per destination copies it to the streaming service, and reconnects by itself if the connection drops. */
+  function relayStart(r) {
+    if (r.stopped || !opts.ffmpegPath) return;
+    const args = ["-hide_banner", "-loglevel", "warning", "-re", "-f", "flv", "-i", "pipe:0", "-c", "copy", "-f", "flv", "-flvflags", "no_duration_filesize", r.url];
+    const p = (r.proc = spawn(opts.ffmpegPath, args, { stdio: ["pipe", "ignore", "pipe"], windowsHide: true }));
+    r.state = "connecting"; r.ready = false; r.t0 = Date.now(); clearTimeout(r.liveTimer);
+    p.stdin.on("error", () => {});
+    p.stderr.on("data", (d) => { for (const raw of String(d).split(/[\r\n]+/)) { const line = mask(raw.trim()); if (!line) continue; logLine(`[#${r.i + 1}] ${line}`); if (/error|fail|refused|denied|invalid|unable|could not|timed out|broken pipe|reset by peer|unauthor/i.test(line)) r.error = line.slice(0, 140); } });
+    p.on("error", (e) => { r.error = "Could not start FFmpeg: " + e.message; });
+    p.on("close", (code) => {
+      if (r.proc !== p) return; r.proc = null; clearTimeout(r.liveTimer); if (r.stopped) return;
+      r.tries = Date.now() - r.t0 > 20000 ? 1 : r.tries + 1; r.reconnects++;
+      if (r.tries > 8) { r.state = "failed"; logLine(`[#${r.i + 1}] giving up after repeated failures`); if (relays.every((x) => x.state === "failed")) { info.error = r.error || "Could not connect to the streaming service. Check the stream key."; ffStop(); } return; }
+      const wait = Math.min(8000, 1000 + r.tries * 1500); r.state = "retrying"; logLine(`[#${r.i + 1}] connection ended (code ${code}), reconnecting in ${wait} ms`); r.timer = setTimeout(() => relayStart(r), wait);
+    });
+    r.liveTimer = setTimeout(() => { if (r.proc === p) { r.state = "live"; r.error = ""; r.tries = 0; } }, 5000);
+  }
+  /* The encoder's FLV stream is split into tags here. A sender that (re)starts is first given the stream header and the
+     codec settings, then joins at the next keyframe, so it always begins cleanly. */
+  const flv = { buf: Buffer.alloc(0), head: null, meta: null, vseq: null, aseq: null };
+  const flvReset = () => Object.assign(flv, { buf: Buffer.alloc(0), head: null, meta: null, vseq: null, aseq: null });
+  function relayWrite(r, tag) {
+    const p = r.proc; if (!p || p.stdin.destroyed) return;
+    if (p.stdin.writableLength > 4e6) { logLine(`[#${r.i + 1}] the network is too slow, restarting this destination`); r.error = "The internet connection was too slow, reconnecting."; try { p.kill(); } catch (e) {} return; }
+    p.stdin.write(tag);
+  }
+  function fanOut(d) {
+    flv.buf = flv.buf.length ? Buffer.concat([flv.buf, d]) : d;
+    if (!flv.head) { if (flv.buf.length < 13) return; flv.head = flv.buf.subarray(0, 13); flv.buf = flv.buf.subarray(13); }
+    while (flv.buf.length >= 11) {
+      const total = 11 + flv.buf.readUIntBE(1, 3) + 4; if (flv.buf.length < total) break;
+      const tag = flv.buf.subarray(0, total); flv.buf = flv.buf.subarray(total);
+      const type = tag[0], b0 = tag[11], b1 = tag[12]; let key = false;
+      if (type === 18) flv.meta = tag;
+      else if (type === 9) { if ((b0 & 15) === 7 && b1 === 0) flv.vseq = tag; else key = (b0 >> 4) === 1 && b1 === 1; }
+      else if (type === 8 && (b0 >> 4) === 10 && b1 === 0) flv.aseq = tag;
+      for (const r of relays) {
+        if (!r.proc) { r.ready = false; continue; }
+        if (!r.ready) { if (!key || !flv.vseq) continue; r.ready = true; relayWrite(r, flv.head); if (flv.meta) relayWrite(r, flv.meta); relayWrite(r, flv.vseq); if (flv.aseq) relayWrite(r, flv.aseq); }
+        relayWrite(r, tag);
+      }
+    }
+  }
   function ffStart(cfg) {
     if (!opts.ffmpegPath) throw new Error("FFmpeg is not available in this version.");
     const dest = (cfg.urls || []).filter((u) => /^rtmps?:\/\/[^\s|\[\]]+$/.test(u));
     if (!dest.length) throw new Error("No valid rtmp:// or rtmps:// destination.");
-    const fps = Math.min(60, Math.max(10, +cfg.fps || 30)), k = Math.min(20000, Math.max(500, +cfg.kbps || 3000));
-    ffStop(); urls = dest;
-    const tee = dest.map((u) => `[f=flv:flvflags=no_duration_filesize:onfail=ignore]${u}`).join("|");
-    const args = ["-hide_banner", "-loglevel", "info", "-stats_period", "1", "-fflags", "+genpts", "-f", "webm", "-i", "pipe:0",
-      "-map", "0:v:0", "-map", "0:a:0?", "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency", "-pix_fmt", "yuv420p",
-      "-r", String(fps), "-g", String(fps * 2), "-b:v", k + "k", "-maxrate", k + "k", "-bufsize", k * 2 + "k",
-      "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-f", "tee", tee];
+    const fps = Math.min(60, Math.max(10, +cfg.fps || 30)), k = Math.min(20000, Math.max(500, +cfg.kbps || 3000)), gop = fps * 2;
+    ffStop(); urls = dest; flvReset();
+    const args = ["-hide_banner", "-loglevel", "info", "-stats_period", "1", "-fflags", "+genpts", "-thread_queue_size", "1024", "-f", "webm", "-i", "pipe:0",
+      "-map", "0:v:0", "-map", "0:a:0?", "-vf", `fps=${fps}:round=near,format=yuv420p`, "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency", "-profile:v", "high", "-level", "4.1",
+      "-x264-params", `keyint=${gop}:min-keyint=${gop}:scenecut=0`, "-b:v", k + "k", "-maxrate", k + "k", "-bufsize", k * 2 + "k",
+      "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-af", "aresample=async=1000:first_pts=0",
+      "-flags", "+global_header", "-f", "flv", "-flvflags", "no_duration_filesize", "-flush_packets", "1", "pipe:1"];
     info = { running: true, t0: Date.now(), last: "starting…", error: "" };
-    const p = (ff = spawn(opts.ffmpegPath, args, { stdio: ["pipe", "ignore", "pipe"], windowsHide: true }));
+    logLine("--- streaming started: " + dest.length + " destination(s), " + k + " kbps, " + fps + " fps");
+    relays = dest.map((u, i) => ({ i, url: u, proc: null, ready: false, state: "connecting", tries: 0, reconnects: 0, error: "", stopped: false, timer: null, liveTimer: null }));
+    const p = (ff = spawn(opts.ffmpegPath, args, { stdio: ["pipe", "pipe", "pipe"], windowsHide: true }));
+    p.stdout.on("data", fanOut);
     p.stderr.on("data", (d) => {
       for (const raw of String(d).split(/[\r\n]+/)) {
-        const line = mask(raw.trim()); if (!line) continue;
+        const line = mask(raw.trim()); if (!line) continue; if (!/^(frame|size)=/.test(line) || (++statN % 10 === 0)) logLine("[encoder] " + line);
         if (/^(frame|size)=/.test(line) || /time=\d/.test(line)) info.last = line;
-        else if (!/onfail|^(Input|Output|Stream mapping|Press)/.test(line) && /error|fail|refused|denied|invalid|unable|could not|timed out/i.test(line)) info.error = line;
+        else if (/error|invalid|unable|could not/i.test(line) && !/^(Input|Output|Stream mapping|Press)/.test(line)) info.error = line.slice(0, 140);
       }
     });
     p.stdin.on("error", () => {});
     p.on("error", (e) => { info.running = false; info.error = "Could not start FFmpeg: " + e.message; });
-    p.on("close", (code) => { if (ff === p) { info.running = false; if (code && !info.error) info.error = "FFmpeg stopped (code " + code + ")."; ff = null; } });
+    p.on("close", (code) => { if (ff === p) { info.running = false; if (code && !info.error) info.error = "FFmpeg stopped (code " + code + ")."; ff = null; stopRelays(); } });
+    relays.forEach(relayStart);
   }
-  function ffStop() { const p = ff; if (!p) return; ff = null; info.running = false; try { p.stdin.end(); } catch (e) {} setTimeout(() => { try { p.kill(); } catch (e) {} }, 3000); }
+  function stopRelays() { const rs = relays; relays = []; for (const r of rs) { r.stopped = true; clearTimeout(r.timer); clearTimeout(r.liveTimer); const p = r.proc; r.proc = null; if (p) { try { p.stdin.end(); } catch (e) {} setTimeout(() => { try { p.kill(); } catch (e) {} }, 1500); } } }
+  function ffStop() { const p = ff; stopRelays(); if (!p) return; ff = null; info.running = false; try { p.stdin.end(); } catch (e) {} setTimeout(() => { try { p.kill(); } catch (e) {} }, 3000); }
   // ---- IP cameras: FFmpeg pulls the RTSP picture and turns it into a motion-JPEG feed the page can show ----
   const cams = new Map();
   const camMask = (c, t) => t.split(c.url).join("[camera]");
@@ -239,7 +292,7 @@ function start(root, preferredPort = 8765, opts = {}) {
       if (!hostOk(req) || (req.method === "POST" && req.headers["x-sai"] !== "1")) { res.writeHead(403); return res.end(); }
       if (req.method === "GET" && u.pathname === "/stream/status") {
         res.writeHead(200, { "Content-Type": "application/json" });
-        return res.end(JSON.stringify({ available: !!opts.ffmpegPath, running: info.running, seconds: info.running ? Math.floor((Date.now() - info.t0) / 1000) : 0, last: info.last, error: info.error }));
+        return res.end(JSON.stringify({ available: !!opts.ffmpegPath, running: info.running, seconds: info.running ? Math.floor((Date.now() - info.t0) / 1000) : 0, last: info.last, error: info.error, dests: relays.map((r) => ({ state: r.state, reconnects: r.reconnects, error: r.error })) }));
       }
       if (req.method === "POST" && u.pathname === "/stream/start") {
         let b = ""; req.on("data", (d) => (b += d));
