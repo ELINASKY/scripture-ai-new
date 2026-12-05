@@ -1,4 +1,7 @@
-const { app, BrowserWindow, Menu, dialog, clipboard, session, desktopCapturer, ipcMain } = require("electron");
+const { app, BrowserWindow, Menu, dialog, clipboard, session, desktopCapturer, ipcMain, powerSaveBlocker, screen } = require("electron");
+// A live production must not slow down when another program is on top or the window is covered: no background throttling, no occlusion detection.
+for (const f of ["disable-renderer-backgrounding", "disable-background-timer-throttling", "disable-backgrounding-occluded-windows"]) app.commandLine.appendSwitch(f);
+app.commandLine.appendSwitch("disable-features", "CalculateNativeWinOcclusion");
 require("./ipc")(ipcMain, desktopCapturer, require("electron").dialog, require("electron").BrowserWindow);
 const path = require("path");
 const { start } = require("./server");
@@ -25,9 +28,11 @@ app.whenReady().then(async () => {
   session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(["media", "audioCapture", "fullscreen"].includes(perm)));
   // screen capture without a picker for now: shares the main screen
   session.defaultSession.setDisplayMediaRequestHandler((req, cb) => desktopCapturer.getSources({ types: ["screen"] }).then((s) => cb({ video: s[0] })).catch(() => cb({})));
+  powerSaveBlocker.start("prevent-app-suspension"); // the computer will not go to sleep or slow the app down while it runs
   menu();
   win = new BrowserWindow({ width: 1360, height: 860, backgroundColor: "#0f1218", title: "Scripture AI", webPreferences: { backgroundThrottling: false, preload: path.join(__dirname, "preload.js") }, icon: path.join(__dirname, "build", "icon.png") });
-  win.webContents.setWindowOpenHandler(() => ({ action: "allow", overrideBrowserWindowOptions: { autoHideMenuBar: true, backgroundColor: "#000000", title: "Scripture AI Output" } }));
+  require("./windows").register({ ipcMain, screen, win }); // output screens, keep-on-top
+
   win.loadURL(`http://127.0.0.1:${port}/index.html`);
 });
 app.on("window-all-closed", () => app.quit());

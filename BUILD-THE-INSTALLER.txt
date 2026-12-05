@@ -7,11 +7,11 @@ HOW TO GET THE REAL INSTALLER (Setup.exe) FROM GITHUB - FREE
 3. Open the "Actions" tab. If GitHub asks, click "I understand my workflows, enable them".
 4. Click "Build Windows installer" on the left, then "Run workflow" (green button), then "Run workflow" again.
 5. Wait about 5-8 minutes. Click the finished run (green tick). At the bottom, under "Artifacts",
-   download "Scripture-AI-installer". Unzip it: inside is "Scripture AI Setup 0.9.2.exe".
+   download "Scripture-AI-installer". Unzip it: inside is "Scripture AI Setup 0.10.0.exe".
 6. Double-click it to install. Windows may warn "Windows protected your PC" (the app is not code-signed):
    click "More info", then "Run anyway".
 
-To publish a numbered release instead: Releases > Draft a new release > create the tag v0.9.2 > Publish.
+To publish a numbered release instead: Releases > Draft a new release > create the tag v0.10.0 > Publish.
 The same workflow then attaches the installer to the release page, so others can download it from there.
 
 ABOUT THE OFFLINE VOICE MODEL

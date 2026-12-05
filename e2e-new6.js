@@ -1,0 +1,31 @@
+const boot = require("./e2e-lib"); const { BrowserWindow } = require("electron");
+boot(async ({ win, run, click, sleep, check }) => {
+  const near = (a, b, t = 60) => a.every((v, i) => Math.abs(v - b[i]) <= t);
+  const zu = (a, b) => run(`SAI_M.zoomUrl(${JSON.stringify(a)}, ${JSON.stringify(b || "")})`);
+  check("a meeting ID becomes the Zoom web link", (await zu("123 456 7890")) === "https://app.zoom.us/wc/1234567890/join");
+  check("a Zoom invitation link keeps its passcode", (await zu("https://us02web.zoom.us/j/98765432109?pwd=abc123XYZ")) === "https://app.zoom.us/wc/98765432109/join?pwd=abc123XYZ");
+  check("a separate passcode is added to an ID", (await zu("987-654-3210", "pass word")) === "https://app.zoom.us/wc/9876543210/join?pwd=pass%20word");
+  check("an empty box opens the Zoom sign-in page", (await zu("")) === "https://zoom.us/signin");
+  check("links to other websites are never opened in the Zoom window", (await zu("https://evil.example.com/j/123456789")) === "https://zoom.us/signin" && (await zu("javascript:alert(1)")) === "https://zoom.us/signin");
+  await click("#addInput"); await run(`document.querySelector('#addList [data-t=zoom]').click();0`); await sleep(300);
+  check("Add Input has a Zoom meeting page", !(await run(`document.querySelector('[data-p=zoom]').hidden`)) && (await run(`document.querySelector('#zoomDesk').hidden`)) === false);
+  const page = "data:text/html,<body style='margin:0;background:%23c0392b'><h1 style='color:white'>Zoom test page</h1></body>";
+  const r = await run(`window.sai.zoomOpen({test:${JSON.stringify(page)}})`); await sleep(2500);
+  check("the Zoom window opens and can be captured (window id)", /^window:/.test(r.id), r.id);
+  const zw = BrowserWindow.getAllWindows().find((w) => w !== win && w.getTitle() !== "" && /zoom/i.test(w.getTitle()) ) || BrowserWindow.getAllWindows().find((w) => w !== win);
+  check("it is a separate sandboxed window without the app's powers", !!zw && !(await zw.webContents.executeJavaScript(`typeof window.sai`)).includes("object") && !(await zw.webContents.executeJavaScript(`navigator.userAgent`)).includes("Electron"));
+  await run(`(()=>{const s=document.querySelector('#zoomSz');s.value='1920x1080';s.dispatchEvent(new Event('change'));return 0})()`); await sleep(600);
+  const sz = await run(`window.sai.zoomSize(1280,720)`); check("the Zoom window can be set to an exact size (1280×720)", sz && sz[0] === 1280 && sz[1] === 720, JSON.stringify(sz));
+  await run(`(()=>{document.querySelector('#zoomAud').checked=false;return 0})()`); await click("#zoomAdd"); await sleep(3000);
+  check("“Use the Zoom window as an input” adds a live Zoom input", (await run(`SAI_M.src.some(s=>s.kind==='zoom' && s.el.videoWidth>0)`)));
+  await run(`SAI_M.pgm=SAI_M.src.find(s=>s.kind==='zoom');0`); await sleep(800);
+  const p = await run(`(()=>{const c=document.querySelector('#pgmCanvas'),d=c.getContext('2d').getImageData(Math.floor(c.width*0.9),Math.floor(c.height*0.9),1,1).data;return [d[0],d[1],d[2]]})()`);
+  check("the meeting's picture reaches the program output", near(p, [192, 57, 43]), p.join(","));
+  check("the input is labelled ZOOM", (await run(`document.querySelector('#srcList').textContent`)).includes("ZOOM"));
+  // together with the layout editor: crop away the toolbars
+  await run(`(()=>{const L=SAI_M.layout.create('Zoom layout');const z=SAI_M.src.find(s=>s.kind==='zoom');L.layers=[SAI_M.layout.newLayer(z.id,[0,0,100,100])];L.layers[0].cb=10;L.layers[0].ct=8;return 0})()`); await sleep(300); check("a Zoom input can be cropped and arranged in a layout", (await run(`SAI_M.src.find(s=>s.kind==='layout').layers[0].src`)) > 0);
+  const proj = await run(`JSON.stringify(SAI_M.captureProject())`); check("a saved project remembers the Zoom input", JSON.parse(proj).inputs.some((i) => i.kind === "zoom"));
+  await run(`SAI_M.newProject();0`); await sleep(500); await run(`(()=>{const p=JSON.parse(${JSON.stringify(proj)});return SAI_M.loadProject(p,{name:'z'}).then(()=>0)})()`); await sleep(3500);
+  check("opening the project brings the Zoom input back", await run(`SAI_M.src.some(s=>s.kind==='zoom' && s.el.videoWidth>0)`));
+  await run(`window.sai.zoomClose().then(()=>0)`); await sleep(1200); check("Close Zoom closes its window", !BrowserWindow.getAllWindows().some((w) => w !== win && w.getTitle() === "Zoom"));
+});

@@ -4,6 +4,7 @@ for (const f of ["use-fake-device-for-media-stream", "use-fake-ui-for-media-stre
 app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 if (process.env.FAKE_AUDIO) app.commandLine.appendSwitch("use-file-for-fake-audio-capture", process.env.FAKE_AUDIO);
 require("./ipc")(ipcMain, desktopCapturer, dialog, BrowserWindow);
+process.env.SAI_E2E = "1";
 const { start } = require("./server");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); let fails = 0, passes = 0;
 const check = (name, ok, extra = "") => { console.log((ok ? "PASS " : "FAIL ") + name + (extra !== "" ? "  (" + extra + ")" : "")); ok ? passes++ : fails++; };
@@ -11,6 +12,7 @@ module.exports = function boot(main) {
   app.whenReady().then(async () => {
     const srv = await start(path.join(__dirname, "app"), 0, { ffmpegPath: FF, dataDir: "/tmp", recDir: "/tmp/sai-rec-default", modelDir: path.join(__dirname, "models") });
     const win = new BrowserWindow({ show: true, width: 1366, height: 768, webPreferences: { backgroundThrottling: false, preload: path.join(__dirname, "preload.js") } });
+    require("./windows").register({ ipcMain, screen: require("electron").screen, win });
     win.webContents.session.on("will-download", (e, item) => item.setSavePath("/tmp/e2e-download.webm"));
     win.webContents.on("console-message", (e, l, m) => { if (l >= 3) console.log("  [page error]", m.slice(0, 160)); });
     await win.loadURL(`http://127.0.0.1:${srv.port}/index.html?e2e=1`);
