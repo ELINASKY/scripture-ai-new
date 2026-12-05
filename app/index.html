@@ -6,26 +6,27 @@
 <title>Scripture AI</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
+<script>try{var _t=localStorage.getItem("sai-theme")||"dark";if(_t==="system")_t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=_t}catch(e){}</script>
 <style>
-:root{--bg:#101319;--p1:#171b23;--p2:#1e232d;--p3:#262c38;--line:#303846;--txt:#e9edf5;--mute:#8b95a8;--blue:#3d8bff;--green:#2fd26a;--red:#ff4d5a;--orange:#ff9f1a;--purple:#9b6bff;--teal:#19c3c3;--yellow:#f5c542}
+:root{--bg:#101319;--p1:#171b23;--p2:#1e232d;--p3:#262c38;--line:#303846;--txt:#e9edf5;--mute:#8b95a8;--blue:#3d8bff;--green:#2fd26a;--red:#ff4d5a;--orange:#ff9f1a;--purple:#9b6bff;--teal:#19c3c3;--yellow:#f5c542--x323a49:#323a49;--x272e3b:#272e3b;--x455066:#455066;--x12161d:#12161d;--x3a4457:#3a4457;--x252b37:#252b37;--x262d3b:#262d3b;--x1a1f29:#1a1f29;--x0b0d11:#0b0d11;--x39414f:#39414f;--x1b202a:#1b202a;--x222836:#222836;--x0f1218:#0f1218;--x2b3342:#2b3342;--x353d4b:#353d4b;--x3a4252:#3a4252;--x2c3340:#2c3340;--x141820:#141820;--x1d222c:#1d222c;--x0c0f15:#0c0f15;--xc4cbd9:#c4cbd9;--x141922:#141922;--x242b38:#242b38;--x222222:#222222;--x2c2c2c:#2c2c2c;--x12151c:#12151c;--x202a3d:#202a3d;--xcfd6e4:#cfd6e4;--x0a0c10:#0a0c10;--x2a3140:#2a3140;--x161a22:#161a22;--x1c212b:#1c212b;--x4a566c:#4a566c;--x212835:#212835;--x181c25:#181c25;--x151921:#151921;--x232a37:#232a37;--xb6bfd0:#b6bfd0;--x171c25:#171c25;--x07090d:#07090d;--x4b556a:#4b556a;--x191e28:#191e28;--x111111:#111111;--x1b2230:#1b2230;--x243148:#243148;--x1d2430:#1d2430;--x1c2636:#1c2636;--x101319:#101319;--x171b23:#171b23;--x1e232d:#1e232d;--x262c38:#262c38;--x303846:#303846;--xe9edf5:#e9edf5;--x8b95a8:#8b95a8;}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.4 "Segoe UI",system-ui,Roboto,sans-serif;overflow:hidden}
-button,select,input,textarea{font:inherit;color:var(--txt);background:linear-gradient(#323a49,#272e3b);border:1px solid #455066;border-radius:4px;padding:5px 11px}
-input[type=text],input[type=number],input[type=password],textarea,select{background:#12161d;border-color:#3a4457}
+button,select,input,textarea{font:inherit;color:var(--txt);background:linear-gradient(var(--x323a49),var(--x272e3b));border:1px solid var(--x455066);border-radius:4px;padding:5px 11px}
+input[type=text],input[type=number],input[type=password],textarea,select{background:var(--x12161d);border-color:var(--x3a4457)}
 button{cursor:pointer}button:hover:not(:disabled){border-color:var(--blue);filter:brightness(1.12)}button:disabled{opacity:.4;cursor:default}
 button.primary{background:linear-gradient(#4b97ff,#2b6fd6);border-color:#6aa9ff;color:#fff;font-weight:600}
 button.on{background:linear-gradient(#38e07a,#1fa352);border-color:#6cf0a0;color:#04210f;font-weight:600}
 button.rec{background:linear-gradient(#ff5d69,#d02a38);border-color:#ff8c95;color:#fff;font-weight:600}
 label{color:var(--mute);font-size:12px;display:flex;gap:6px;align-items:center}
-kbd{background:#252b37;border:1px solid var(--line);border-radius:3px;padding:0 5px;font-size:11px}
+kbd{background:var(--x252b37);border:1px solid var(--line);border-radius:3px;padding:0 5px;font-size:11px}
 .flex{flex:1}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:8px}.row input[type=text]{flex:1;min-width:120px}
 .empty{color:var(--mute);padding:12px;text-align:center}
 #loading{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:50;color:var(--mute)}
-#toast{position:fixed;bottom:48px;left:50%;transform:translateX(-50%);background:#252b37;border:1px solid var(--orange);padding:9px 14px;border-radius:8px;display:none;z-index:60;max-width:90vw}
+#toast{position:fixed;bottom:48px;left:50%;transform:translateX(-50%);background:var(--x252b37);border:1px solid var(--orange);padding:9px 14px;border-radius:8px;display:none;z-index:60;max-width:90vw}
 #app{display:grid;grid-template-rows:44px minmax(0,1fr) 38px;height:100vh}
 /* top bar */
-.top{display:flex;gap:8px;align-items:center;padding:0 12px;background:linear-gradient(#262d3b,#1a1f29);border-bottom:1px solid #000}
+.top{display:flex;gap:8px;align-items:center;padding:0 12px;background:linear-gradient(var(--x262d3b),var(--x1a1f29));border-bottom:1px solid #000}
 .brand{display:flex;align-items:center;gap:8px;margin-right:10px}.brand .lg{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-weight:800}
 .brand b{font-size:15px;letter-spacing:.2px}.brand small{color:var(--mute);font-size:11px}
 .pill{padding:2px 10px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--mute)}.pill.on{color:var(--green);border-color:var(--green)}.pill.off{color:var(--orange);border-color:var(--orange)}
@@ -33,45 +34,45 @@ kbd{background:#252b37;border:1px solid var(--line);border-radius:3px;padding:0 
 /* workspace */
 .work{display:grid;grid-template-columns:minmax(0,1fr) 7px var(--rightW,440px);min-height:0}
 .left{display:grid;grid-template-rows:auto 7px auto auto minmax(0,1fr);min-width:0;min-height:0}
-.monitors{display:grid;grid-template-columns:1fr 7px 1fr;gap:0;padding:8px;background:#0b0d11}
-.mon{background:#000;border:2px solid #39414f;border-radius:3px;min-width:0}
+.monitors{display:grid;grid-template-columns:1fr 7px 1fr;gap:0;padding:8px;background:var(--x0b0d11)}
+.mon{background:#000;border:2px solid var(--x39414f);border-radius:3px;min-width:0}
 .mon.pre{border-color:var(--green);box-shadow:0 0 10px rgba(47,210,106,.25)}.mon.pgm{border-color:var(--red);box-shadow:0 0 10px rgba(255,77,90,.28)}
-.mh{display:flex;gap:8px;align-items:center;padding:2px 8px;font-size:12px;font-weight:600;background:#1b202a}.mon.pre .mh{color:var(--green)}.mon.pgm .mh{color:var(--red)}.mh span{color:var(--mute);font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mh{display:flex;gap:8px;align-items:center;padding:2px 8px;font-size:12px;font-weight:600;background:var(--x1b202a)}.mon.pre .mh{color:var(--green)}.mon.pgm .mh{color:var(--red)}.mh span{color:var(--mute);font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .view{aspect-ratio:16/9;background:#000}.view canvas{width:100%;height:100%;display:block;object-fit:contain}.monitors.fixed .view{aspect-ratio:auto;height:var(--monH)}
-.trans{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:7px 8px;background:linear-gradient(#222836,#1a1f29);border-top:1px solid #000;border-bottom:1px solid #000}
+.trans{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:7px 8px;background:linear-gradient(var(--x222836),var(--x1a1f29));border-top:1px solid #000;border-bottom:1px solid #000}
 .grp{display:flex;gap:5px;align-items:center}.grp .lbl{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
 .trans button.big{min-width:64px;padding:8px 12px;font-weight:700}
 #mCut{background:linear-gradient(#ff6a74,#cf2e3b);border-color:#ff9aa1;color:#fff}
 .ovb{min-width:30px;padding:6px 9px}.ovb.on{background:linear-gradient(#ffb23d,#e08300);border-color:#ffd08a;color:#2a1700}
-.tiles{display:flex;gap:8px;overflow:auto;padding:8px;align-items:flex-start;align-content:flex-start;flex-wrap:wrap;background:#0f1218;min-height:0}
-.tiles .empty{width:100%;border:2px dashed #2b3342;border-radius:8px;padding:30px}
-.tile{width:var(--tileW,200px);background:var(--p2);border:2px solid #353d4b;border-radius:3px;position:relative}
+.tiles{display:flex;gap:8px;overflow:auto;padding:8px;align-items:flex-start;align-content:flex-start;flex-wrap:wrap;background:var(--x0f1218);min-height:0}
+.tiles .empty{width:100%;border:2px dashed var(--x2b3342);border-radius:8px;padding:30px}
+.tile{width:var(--tileW,200px);background:var(--p2);border:2px solid var(--x353d4b);border-radius:3px;position:relative}
 .tile.pre{border-color:var(--green)}.tile.pgm{border-color:var(--red)}
-.th{display:flex;gap:6px;align-items:center;padding:2px 6px;background:linear-gradient(#3a4252,#2c3340);font-size:12px}
+.th{display:flex;gap:6px;align-items:center;padding:2px 6px;background:linear-gradient(var(--x3a4252),var(--x2c3340));font-size:12px}
 .tile.pre .th{background:linear-gradient(#2fa85a,#1f7a40)}.tile.pgm .th{background:linear-gradient(#e2434f,#a82030)}
 .th b{background:rgba(0,0,0,.35);padding:0 6px;border-radius:2px}.th .nm{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.th .kd{font-size:9px;opacity:.75;letter-spacing:.05em}
 .th i{font-style:normal;cursor:pointer;opacity:.7;padding:0 3px}.th i:hover{opacity:1;color:#fff}
 .tv{aspect-ratio:16/9;background:#000;cursor:pointer;position:relative;overflow:hidden}.thumb{width:100%;height:100%;object-fit:contain;display:block}
-.tm{height:5px;margin:3px 4px 0;background:#0b0d11;overflow:hidden}.tm i{display:block;height:100%;width:0;background:var(--green)}
+.tm{height:5px;margin:3px 4px 0;background:var(--x0b0d11);overflow:hidden}.tm i{display:block;height:100%;width:0;background:var(--green)}
 .tb{display:flex;gap:3px;padding:4px}.tb button{flex:1;padding:3px 2px;font-size:11px;min-width:0}.tb .mt.on{background:linear-gradient(#ff5d69,#d02a38);color:#fff;border-color:#ff8c95}
 .tcap{font-size:11px;color:var(--mute);padding:0 6px 4px;text-align:center}
 .vstat{display:flex;gap:16px;align-items:center}
 /* dock + audio */
 .right{display:grid;grid-template-rows:minmax(0,1fr) 7px var(--audioH,250px);min-height:0;min-width:0}
 .dock{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:var(--p1);border-bottom:1px solid #000}
-.dtabs{display:flex;background:#141820;border-bottom:1px solid #000}
+.dtabs{display:flex;background:var(--x141820);border-bottom:1px solid #000}
 .dtabs button{border:0;border-radius:0;background:transparent;color:var(--mute);padding:8px 11px;border-bottom:3px solid transparent;font-weight:600}
-.dtabs button.on{color:#fff;background:#1d222c;border-bottom-color:var(--blue);filter:none}
+.dtabs button.on{color:#fff;background:var(--x1d222c);border-bottom-color:var(--blue);filter:none}
 .dtabs button[data-tab=scr].on{border-bottom-color:var(--blue)}.dtabs button[data-tab=bible].on{border-bottom-color:var(--orange)}.dtabs button[data-tab=songs].on{border-bottom-color:var(--purple)}.dtabs button[data-tab=svc].on{border-bottom-color:var(--teal)}.dtabs button[data-tab=titles].on{border-bottom-color:var(--orange)}.dtabs button[data-tab=pl].on{border-bottom-color:var(--green)}
 .pane{overflow:auto;min-height:0}.pane[hidden]{display:none}
 .pane section{padding:9px 11px;border-bottom:1px solid var(--line)}
 .pane h2{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin:0 0 8px}
-#transcript{height:92px;overflow:auto;background:#0c0f15;border-radius:6px;padding:7px;color:#c4cbd9}#interim{color:var(--mute);font-style:italic}
+#transcript{height:92px;overflow:auto;background:var(--x0c0f15);border-radius:6px;padding:7px;color:var(--xc4cbd9)}#interim{color:var(--mute);font-style:italic}
 #dets{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto}
-.card{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:#141922}.card.shown{border-color:var(--green)}.card b{font-size:14px}
-.card p{margin:4px 0 6px;color:#c4cbd9;font-size:12px}.card small{color:var(--mute)}
-.badge{font-size:11px;padding:1px 8px;border-radius:99px;margin-left:6px;background:#242b38;color:var(--mute)}.badge.auto{color:var(--green)}.badge.suggest{color:var(--orange)}
-#previewWrap{max-width:250px;margin:0 auto;aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:repeating-conic-gradient(#222 0 25%,#2c2c2c 0 50%) 0 0/16px 16px}
+.card{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:var(--x141922)}.card.shown{border-color:var(--green)}.card b{font-size:14px}
+.card p{margin:4px 0 6px;color:var(--xc4cbd9);font-size:12px}.card small{color:var(--mute)}
+.badge{font-size:11px;padding:1px 8px;border-radius:99px;margin-left:6px;background:var(--x242b38);color:var(--mute)}.badge.auto{color:var(--green)}.badge.suggest{color:var(--orange)}
+#previewWrap{max-width:250px;margin:0 auto;aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:repeating-conic-gradient(var(--x222222) 0 25%,var(--x2c2c2c) 0 50%) 0 0/16px 16px}
 .screen{container-type:size;width:100%;height:100%;position:relative;color:#fff;font-family:Georgia,'Times New Roman',serif}
 .screen .body{position:absolute;inset:0 6cqw 12cqh;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;padding-top:4cqh}
 .screen .vn{font-size:.55em;vertical-align:super;color:#9fd0ff;font-family:system-ui,sans-serif}
@@ -80,50 +81,50 @@ kbd{background:#252b37;border:1px solid var(--line);border-radius:3px;padding:0 
 body.output{background:transparent;overflow:hidden}body.output #app,body.output #loading{display:none}#out{position:fixed;inset:0}
 textarea{width:100%;margin-top:8px}
 /* audio mixer */
-.audio{display:grid;grid-template-rows:auto minmax(0,1fr);background:#12151c;min-height:0}
-.ah{display:flex;align-items:center;gap:8px;padding:5px 10px;background:linear-gradient(#262d3b,#1a1f29);font-weight:700;font-size:12px;letter-spacing:.04em}
+.audio{display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--x12151c);min-height:0}
+.ah{display:flex;align-items:center;gap:8px;padding:5px 10px;background:linear-gradient(var(--x262d3b),var(--x1a1f29));font-weight:700;font-size:12px;letter-spacing:.04em}
 .strips{display:flex;gap:2px;padding:6px;overflow-x:auto;min-height:0}
 .strip{width:68px;flex:0 0 auto;background:var(--p2);border:1px solid var(--line);border-radius:4px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:4px 3px;gap:3px;text-align:center}
-.strip.master{background:#202a3d;border-color:#3a5384;width:78px}
-.sn{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfd6e4}
+.strip.master{background:var(--x202a3d);border-color:#3a5384;width:78px}
+.sn{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--xcfd6e4)}
 .sbody{display:flex;gap:4px;justify-content:center;min-height:0}
-.mtr{width:11px;background:#0a0c10;border:1px solid #2a3140;position:relative;overflow:hidden}.mtr i{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--green)}
+.mtr{width:11px;background:var(--x0a0c10);border:1px solid var(--x2a3140);position:relative;overflow:hidden}.mtr i{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--green)}
 input.fader{writing-mode:vertical-lr;direction:rtl;width:22px;padding:0;height:100%;min-height:90px;background:transparent;border:0}
 .sdb{font-size:10px;color:var(--mute)}.sbt{display:flex;gap:2px}.sbt button{flex:1;padding:2px 0;font-size:10px;min-width:0}.sbt .mt.on{background:linear-gradient(#ff5d69,#d02a38);color:#fff;border-color:#ff8c95}
 /* bottom bar */
-.bar{display:flex;gap:6px;align-items:center;padding:0 10px;background:linear-gradient(#222836,#161a22);border-top:1px solid #000}
+.bar{display:flex;gap:6px;align-items:center;padding:0 10px;background:linear-gradient(var(--x222836),var(--x161a22));border-top:1px solid #000}
 .bar button{padding:5px 13px;font-weight:600}.bar .ai{background:linear-gradient(#4b97ff,#2b6fd6);border-color:#6aa9ff;color:#fff}
-.bar .sep{width:1px;height:22px;background:#3a4252;margin:0 4px}
+.bar .sep{width:1px;height:22px;background:var(--x3a4252);margin:0 4px}
 .bar .st{color:var(--mute);font-size:12px;display:flex;gap:14px;margin-left:auto;align-items:center}
 .bar .live{color:var(--red);font-weight:700}
 /* modals */
 .modal{position:fixed;inset:0;background:rgba(3,5,9,.7);display:flex;align-items:center;justify-content:center;z-index:40}.modal[hidden]{display:none}
-.dlg{background:#1c212b;border:1px solid #4a566c;width:min(720px,96vw);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 14px 50px #000;border-radius:6px;overflow:hidden}
+.dlg{background:var(--x1c212b);border:1px solid var(--x4a566c);width:min(720px,96vw);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 14px 50px #000;border-radius:6px;overflow:hidden}
 .dlg.lg{width:min(860px,96vw)}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:linear-gradient(#2b3342,#212835);font-weight:700}
-.dbody{overflow:auto;padding:14px;min-height:0}.df{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--line);background:#181c25}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:linear-gradient(var(--x2b3342),var(--x212835));font-weight:700}
+.dbody{overflow:auto;padding:14px;min-height:0}.df{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--line);background:var(--x181c25)}
 .dsplit{display:grid;grid-template-columns:190px 1fr;min-height:340px;overflow:hidden}
-.dl{background:#151921;display:flex;flex-direction:column;overflow:auto}
-.dl button{border:0;border-radius:0;text-align:left;border-bottom:1px solid #232a37;background:#151921;padding:10px 14px}.dl button.on{background:linear-gradient(#3d8bff,#2a6fd6);color:#fff}
-.dr{padding:14px;overflow:auto}.dr p{margin:0 0 8px;color:#b6bfd0}.note{color:var(--mute);font-size:12px}
+.dl{background:var(--x151921);display:flex;flex-direction:column;overflow:auto}
+.dl button{border:0;border-radius:0;text-align:left;border-bottom:1px solid var(--x232a37);background:var(--x151921);padding:10px 14px}.dl button.on{background:linear-gradient(#3d8bff,#2a6fd6);color:#fff}
+.dr{padding:14px;overflow:auto}.dr p{margin:0 0 8px;color:var(--xb6bfd0)}.note{color:var(--mute);font-size:12px}
 .fld{display:flex;flex-direction:column;align-items:stretch;gap:3px;margin-top:10px;color:var(--mute);font-size:12px;text-align:left}.fld select,.fld input[type=text]{width:100%}
-.tabs2{display:flex;background:#151921;border-bottom:1px solid #000}.tabs2 button{border:0;border-radius:0;background:transparent;color:var(--mute);padding:9px 14px;border-bottom:3px solid transparent}.tabs2 button.on{color:#fff;background:#1c212b;border-bottom-color:var(--blue);filter:none}
+.tabs2{display:flex;background:var(--x151921);border-bottom:1px solid #000}.tabs2 button{border:0;border-radius:0;background:transparent;color:var(--mute);padding:9px 14px;border-bottom:3px solid transparent}.tabs2 button.on{color:#fff;background:var(--x1c212b);border-bottom-color:var(--blue);filter:none}
 .sl{display:grid;grid-template-columns:110px 1fr 50px;gap:8px;align-items:center;margin:6px 0}.sl span:last-child{color:var(--mute);font-size:12px;text-align:right}.sl input[type=range]{width:100%;padding:0}
-.fxsec{border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin-bottom:10px;background:#171c25}.fxsec h3{margin:0 0 4px;font-size:13px;display:flex;gap:10px;align-items:center}
+.fxsec{border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin-bottom:10px;background:var(--x171c25)}.fxsec h3{margin:0 0 4px;font-size:13px;display:flex;gap:10px;align-items:center}
 .dest{display:grid;grid-template-columns:24px 118px 1fr 1fr 34px;gap:6px;margin-bottom:6px;align-items:center}
-.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;max-height:250px;overflow:auto}.sc{border:1px solid #455066;cursor:pointer;background:#12161d;font-size:11px}.sc:hover{border-color:var(--blue)}.sc img{width:100%;display:block}.sc span{display:block;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kt{width:100%;border-collapse:collapse}.kt td{padding:4px 6px;border-bottom:1px solid #232a37}.kt td:nth-child(2){color:var(--yellow);font-family:Consolas,monospace}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;max-height:250px;overflow:auto}.sc{border:1px solid var(--x455066);cursor:pointer;background:var(--x12161d);font-size:11px}.sc:hover{border-color:var(--blue)}.sc img{width:100%;display:block}.sc span{display:block;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt{width:100%;border-collapse:collapse}.kt td{padding:4px 6px;border-bottom:1px solid var(--x232a37)}.kt td:nth-child(2){color:var(--yellow);font-family:Consolas,monospace}
 .drop{position:fixed;inset:0;background:rgba(61,139,255,.18);border:4px dashed var(--blue);z-index:70;display:none;align-items:center;justify-content:center;font-size:26px;font-weight:700;pointer-events:none}
 .tl-row{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
-.pli{display:grid;grid-template-columns:22px 1fr 56px auto;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid #232a37}.pli.cur{color:var(--green)}
+.pli{display:grid;grid-template-columns:22px 1fr 56px auto;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--x232a37)}.pli.cur{color:var(--green)}
 
 /* adjustable sections: dividers, expand buttons, tile size */
-.split{background:#07090d;position:relative;z-index:5;touch-action:none}
-.split::after{content:"";position:absolute;inset:0;margin:auto;background:#4b556a;border-radius:3px}
+.split{background:var(--x07090d);position:relative;z-index:5;touch-action:none}
+.split::after{content:"";position:absolute;inset:0;margin:auto;background:var(--x4b556a);border-radius:3px}
 .split.v,.split.m{cursor:col-resize}.split.h{cursor:row-resize}
 .split.v::after,.split.m::after{width:3px;height:44px}.split.h::after{height:3px;width:44px}
 .split:hover,.split.drag{background:#12304f}.split:hover::after,.split.drag::after{background:var(--blue)}
-.thead{display:flex;align-items:center;gap:10px;padding:3px 10px;background:linear-gradient(#222836,#191e28);border-top:1px solid #000;border-bottom:1px solid #000;font-size:11px;letter-spacing:.08em;color:var(--mute);font-weight:700}
+.thead{display:flex;align-items:center;gap:10px;padding:3px 10px;background:linear-gradient(var(--x222836),var(--x191e28));border-top:1px solid #000;border-bottom:1px solid #000;font-size:11px;letter-spacing:.08em;color:var(--mute);font-weight:700}
 .thead input[type=range]{width:110px;padding:0}.thead label{letter-spacing:0;font-weight:400}
 .xp{padding:0 8px;line-height:20px;font-size:14px;background:transparent;border:1px solid transparent;color:var(--mute);margin-left:auto}.xp:hover{color:#fff;border-color:var(--blue);filter:none}
 .mh .xp,.ah .xp,.dtabs .xp{align-self:center}
@@ -141,17 +142,28 @@ body[data-max=pre] .view,body[data-max=out] .view{flex:1;aspect-ratio:auto;heigh
 body[data-max=tiles] .tiles{flex:1;min-height:0}
 body[data-max=dock] .right,body[data-max=audio] .right{grid-template-rows:minmax(0,1fr)}
 body[data-max=audio] .strip{width:110px}
-.meter-h{flex:1;height:14px;background:#0a0c10;border:1px solid #2a3140;overflow:hidden;min-width:120px}.meter-h i{display:block;height:100%;width:0;background:#2fd26a}
+.meter-h{flex:1;height:14px;background:var(--x0a0c10);border:1px solid var(--x2a3140);overflow:hidden;min-width:120px}.meter-h i{display:block;height:100%;width:0;background:#2fd26a}
 
-.bggrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bgt{width:78px;height:44px;border:2px solid #39414f;border-radius:4px;cursor:pointer;position:relative;overflow:hidden;background:#111}.bgt.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}.bgt canvas{width:100%;height:100%;display:block}.bgt span{position:absolute;inset:auto 0 0 0;font-size:9px;background:rgba(0,0,0,.65);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sug{margin-top:6px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#12161d}.sug .sg{display:flex;justify-content:space-between;padding:6px 10px;cursor:pointer}.sug .sg span{color:var(--mute);font-size:12px}.sug .sg.on,.sug .sg:hover{background:#1f4a8a}
+.bggrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bgt{width:78px;height:44px;border:2px solid var(--x39414f);border-radius:4px;cursor:pointer;position:relative;overflow:hidden;background:var(--x111111)}.bgt.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}.bgt canvas{width:100%;height:100%;display:block}.bgt span{position:absolute;inset:auto 0 0 0;font-size:9px;background:rgba(0,0,0,.65);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sug{margin-top:6px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--x12161d)}.sug .sg{display:flex;justify-content:space-between;padding:6px 10px;cursor:pointer}.sug .sg span{color:var(--mute);font-size:12px}.sug .sg.on,.sug .sg:hover{background:#1f4a8a}
 .screen .body{text-shadow:0 2px 8px rgba(0,0,0,.55)}
-.inprev{display:flex;gap:12px;align-items:center;padding:10px 14px;background:#12161d;border-bottom:1px solid #000}.inprev canvas{width:320px;height:180px;background:#000;border:1px solid #39414f;flex:none}.cmp{align-self:flex-end;color:var(--txt)}
+.inprev{display:flex;gap:12px;align-items:center;padding:10px 14px;background:var(--x12161d);border-bottom:1px solid #000}.inprev canvas{width:320px;height:180px;background:#000;border:1px solid var(--x39414f);flex:none}.cmp{align-self:flex-end;color:var(--txt)}
 .monl{margin-left:auto;margin-right:8px;display:flex;gap:6px;align-items:center;font-weight:400}.monl select{max-width:150px;padding:2px 6px;font-size:11px}.monl label{color:var(--txt);font-size:11px}
 .sbt .pfl.on{background:linear-gradient(#38e07a,#1fa352);color:#04210f;border-color:#6cf0a0}
-.filemenu{position:relative}.drop-menu{position:absolute;top:34px;left:0;background:#1c212b;border:1px solid #4a566c;border-radius:6px;z-index:30;min-width:260px;display:flex;flex-direction:column;box-shadow:0 10px 30px #000}.drop-menu[hidden]{display:none}.drop-menu button{text-align:left;border:0;border-radius:0;background:transparent;padding:9px 14px}.drop-menu button:hover{background:#1f4a8a;filter:none}#projName{max-width:200px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.bbrowse{display:flex;gap:10px;margin-top:10px}.bbooks{width:150px;flex:none;max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:#12161d}.bkh{position:sticky;top:0;background:#1b2230;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px}.bk{padding:5px 10px;cursor:pointer}.bk:hover{background:#243148}.bk.on{background:#1f4a8a;font-weight:600}.bmain{flex:1;min-width:0}.bktitle{font-weight:600;margin-bottom:6px}.ngrid{display:flex;flex-wrap:wrap;gap:4px}.ngrid .num{min-width:34px;padding:4px 6px}.ngrid .num.on{background:var(--blue);border-color:var(--blue);color:#fff}#vsList{max-height:300px;overflow:auto;margin-top:4px}.vrow{padding:5px 8px;border-radius:4px;cursor:pointer;border-bottom:1px solid #1d2430}.vrow:hover{background:#1c2636}.vrow.on{background:#1f4a8a}.vrow b{color:var(--teal);margin-right:6px}
+.filemenu{position:relative}.drop-menu{position:absolute;top:34px;left:0;background:var(--x1c212b);border:1px solid var(--x4a566c);border-radius:6px;z-index:30;min-width:260px;display:flex;flex-direction:column;box-shadow:0 10px 30px #000}.drop-menu[hidden]{display:none}.drop-menu button{text-align:left;border:0;border-radius:0;background:transparent;padding:9px 14px}.drop-menu button:hover{background:#1f4a8a;filter:none}#projName{max-width:200px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bbrowse{display:flex;gap:10px;margin-top:10px}.bbooks{width:150px;flex:none;max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--x12161d)}.bkh{position:sticky;top:0;background:var(--x1b2230);color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px}.bk{padding:5px 10px;cursor:pointer}.bk:hover{background:var(--x243148)}.bk.on{background:#1f4a8a;font-weight:600}.bmain{flex:1;min-width:0}.bktitle{font-weight:600;margin-bottom:6px}.ngrid{display:flex;flex-wrap:wrap;gap:4px}.ngrid .num{min-width:34px;padding:4px 6px}.ngrid .num.on{background:var(--blue);border-color:var(--blue);color:#fff}#vsList{max-height:300px;overflow:auto;margin-top:4px}.vrow{padding:5px 8px;border-radius:4px;cursor:pointer;border-bottom:1px solid var(--x1d2430)}.vrow:hover{background:var(--x1c2636)}.vrow.on{background:#1f4a8a}.vrow b{color:var(--teal);margin-right:6px}
 .sug{max-height:230px;overflow:auto}
+
+html[data-theme="light"]{--x323a49:#b8bfcb;--x272e3b:#c6cbd6;--x455066:#9ba5b8;--x12161d:#e3e6ec;--x3a4457:#aab3c3;--x252b37:#c9ced9;--x262d3b:#c6ccd7;--x1a1f29:#d7dbe4;--x0b0d11:#eef0f4;--x39414f:#b2b8c4;--x1b202a:#d6dae3;--x222836:#cad0db;--x0f1218:#e8eaef;--x2b3342:#bfc6d2;--x353d4b:#b6bcc8;--x3a4252:#afb6c3;--x2c3340:#c0c6d2;--x141820:#e0e3ea;--x1d222c:#d4d8e1;--x0c0f15:#ebedf2;--xc4cbd9:#282e39;--x141922:#dee2ea;--x242b38:#c9ced9;--x222222:#dddddd;--x2c2c2c:#d3d3d3;--x12151c:#e4e6ec;--x202a3d:#c4cddd;--xcfd6e4:#1d232e;--x0a0c10:#eff1f5;--x2a3140:#c1c7d3;--x161a22:#dee1e8;--x1c212b:#d5d9e2;--x4a566c:#96a0b2;--x212835:#cbd1dc;--x181c25:#dbdee6;--x151921:#dfe2e9;--x232a37:#cacfda;--xb6bfd0:#313947;--x171c25:#dbdfe7;--x07090d:#f2f4f8;--x4b556a:#97a0b2;--x191e28:#d8dce5;--x111111:#eeeeee;--x1b2230:#d1d7e2;--x243148:#bac5d8;--x1d2430:#d0d6e1;--x1c2636:#cbd3e1;--x101319:#e7e9ee;--x171b23:#dde0e7;--x1e232d:#d3d7e0;--x262c38:#c8cdd8;--x303846:#bbc1cd;--xe9edf5:#0b0e15;--x8b95a8:#596272;--bg:#e7e9ee;--p1:#dde0e7;--p2:#d3d7e0;--p3:#c8cdd8;--line:#bbc1cd;--txt:#0b0e15;--mute:#596272;color-scheme:light;--blue:#1f6fe0;--mute:#566274;}
+html[data-theme="classic"]{--x323a49:#56585d;--x272e3b:#4d4f54;--x455066:#676a70;--x12161d:#3a3c40;--x3a4457:#5d6066;--x252b37:#4a4d51;--x262d3b:#4c4e54;--x1a1f29:#414348;--x0b0d11:#333538;--x39414f:#5b5d62;--x1b202a:#424449;--x222836:#494b50;--x0f1218:#37393d;--x2b3342:#505358;--x353d4b:#585a5f;--x3a4252:#5c5f63;--x2c3340:#505357;--x141820:#3c3e42;--x1d222c:#44464a;--x0c0f15:#34373b;--xc4cbd9:#d9dce1;--x141922:#3c3f43;--x242b38:#4a4d52;--x222222:#454545;--x2c2c2c:#4c4c4c;--x12151c:#3a3b3f;--x202a3d:#494d54;--xcfd6e4:#d9dce3;--x0a0c10:#323438;--x2a3140:#4f5257;--x161a22:#3d3f43;--x1c212b:#434549;--x4a566c:#6b6e74;--x212835:#484a4f;--x181c25:#3f4145;--x151921:#3c3f43;--x232a37:#494c51;--xb6bfd0:#d8dae0;--x171c25:#3e4145;--x07090d:#2f3236;--x4b556a:#6b6e73;--x191e28:#404347;--x111111:#383838;--x1b2230:#43464c;--x243148:#4e525a;--x1d2430:#44474c;--x1c2636:#45494f;--x101319:#383a3e;--x171b23:#3e4044;--x1e232d:#44464b;--x262c38:#4b4d52;--x303846:#54575b;--xe9edf5:#dadee6;--x8b95a8:#d5d7da;--bg:#383a3e;--p1:#3e4044;--p2:#44464b;--p3:#4b4d52;--line:#54575b;--txt:#dadee6;--mute:#d5d7da;color-scheme:dark;}
+html[data-theme="dark"]{color-scheme:dark}
+.themes{display:flex;gap:10px;flex-wrap:wrap}.themes button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 10px;min-width:92px}.themes button.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}.sw{display:block;width:72px;height:42px;border-radius:5px;border:1px solid #888}.sw-dark{background:linear-gradient(90deg,#101319 0 35%,#1e232d 35% 100%)}.sw-classic{background:linear-gradient(90deg,#3a3d42 0 35%,#4f5359 35% 100%)}.sw-light{background:linear-gradient(90deg,#e9edf3 0 35%,#ffffff 35% 100%)}.sw-system{background:linear-gradient(90deg,#101319 0 50%,#f4f6fa 50% 100%)}.chk{display:flex;gap:8px;align-items:center}
+.lyrics{margin-top:10px;border:1px solid var(--line);border-radius:6px;background:var(--p1)}.lyrh{display:flex;gap:10px;align-items:baseline;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--line)}#lyrList{max-height:320px;overflow:auto;outline:none}.lyr{display:flex;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:pre-wrap;line-height:1.35}.lyr:hover{background:var(--p3)}.lyr.on{background:#1f4a8a;color:#fff}.lyr .n{color:var(--mute);min-width:22px;font-weight:600}.lyr.on .n{color:#cfe1ff}
+html[data-theme="light"] .dtabs button.on,html[data-theme="light"] .tabs2 button.on,html[data-theme="light"] .th i:hover,html[data-theme="light"] .xp:hover{color:var(--blue)}
+html[data-theme="light"] .dtabs button.on,html[data-theme="light"] .tabs2 button.on{font-weight:700}
+.dlist{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.disp{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--p1)}.disp.main{border-color:var(--blue)}.dmon{width:64px;max-height:44px;border:2px solid var(--mute);border-radius:3px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--mute)}
+body.output{cursor:none}
+.lybody{display:flex;gap:14px;padding:12px 14px;max-height:78vh;overflow:auto}.lyleft{flex:1 1 640px;min-width:0}#lyCanvas{width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);display:block;touch-action:none;cursor:move}.lyright{width:340px;flex:none}#lyList{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:6px;margin-bottom:6px}.lyr2{display:flex;align-items:center;gap:4px;padding:3px 6px;border-bottom:1px solid var(--line);cursor:pointer}.lyr2.on{background:#1f4a8a;color:#fff}.lyr2 .nm{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.lyr2 button{padding:1px 6px;min-width:0}#lyProps.off{opacity:.45;pointer-events:none}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.grid4 label{display:flex;flex-direction:column;font-size:11px;color:var(--mute)}.grid4 input{width:100%;min-width:0}#lyCropMode.on{background:#d02a38;border-color:#ff5d69;color:#fff}
 </style>
 </head>
 <body>
@@ -202,6 +214,7 @@ body[data-max=audio] .strip{width:110px}
         <button id="blank">Blank</button>
         <label><input id="auto" type="checkbox" checked> Auto-display confident matches</label>
       </div>
+      <div id="lyrics" class="lyrics" hidden><div class="lyrh"><b id="lyrTitle"></b><span class="note">Click a verse or chorus to put it live. Up and down arrows also work here.</span></div><div id="lyrList" tabindex="0"></div></div>
       <h2 style="margin-top:12px">Background for verses, lyrics and slides</h2><div id="pbgGrid" class="bggrid"></div><div class="row"><button id="pbgPick">My own image…</button><input id="pbgIn" type="file" accept="image/*" hidden><span class="note">With a background, full-screen verses cover the video like a projector slide.</span></div><p id="obsHint" style="color:var(--mute);font-size:12px;margin:8px 0 0" hidden></p>
       <div class="row">
         <label>Layout
@@ -268,14 +281,14 @@ body[data-max=audio] .strip{width:110px}
 <footer class="bar">
   <button id="addInput" class="ai">＋ Add Input</button><span class="sep"></span>
   <button id="mRec">● Record</button><button id="mStream">Stream</button><button id="mStreamCfg" title="Streaming settings">⚙</button><span class="sep"></span>
-  <button id="openOut" title="Verse and lyrics screen for the projector (no video)">Projector</button><button id="mWin" title="Mixed program in its own window">Output window</button><button id="mFull">Fullscreen</button><button id="mSettings">⚙ Settings</button><button id="mLayout" title="Put every section back to its normal size">↺ Layout</button>
+  <button id="openOut" title="Verse and lyrics on the screen you chose in Settings › Output screens">Projector</button><button id="mWin" title="The mixed program on the screen you chose in Settings › Output screens">Program screen</button><button id="mFull">Fullscreen</button><button id="mSettings">⚙ Settings</button><button id="mLayout" title="Put every section back to its normal size">↺ Layout</button>
   <div class="st"><span id="sFps">FPS 30</span><span id="sRes">1280×720</span><span id="mRecInfo"></span><span id="sStream"></span><span id="sSrc">0 inputs</span></div>
 </footer>
 </div>
 
 <div class="modal" id="addModal" hidden><div class="dlg lg"><div class="dh">Add Input<button data-close>✕</button></div>
   <div class="dsplit">
-    <div class="dl" id="addList"><button data-t="cam" class="on">📷 Camera / Capture card</button><button data-t="mic">🎤 Microphone / audio input</button><button data-t="vid">🎞 Video</button><button data-t="img">🖼 Image</button><button data-t="aud">🎵 Audio file</button><button data-t="scr">🖥 Screen / Window</button><button data-t="ip">📡 IP camera (RTSP)</button><button data-t="ph">📱 Phone camera</button><button data-t="vset">🎬 Virtual set</button><button data-t="pl">▤ Playlist</button><button data-t="ppt">📊 PowerPoint</button><button data-t="ndi">🔗 NDI</button></div>
+    <div class="dl" id="addList"><button data-t="cam" class="on">📷 Camera / Capture card</button><button data-t="zoom">🎥 Zoom meeting</button><button data-t="layout">▦ Layout (picture in picture)</button><button data-t="mic">🎤 Microphone / audio input</button><button data-t="vid">🎞 Video</button><button data-t="img">🖼 Image</button><button data-t="aud">🎵 Audio file</button><button data-t="scr">🖥 Screen / Window</button><button data-t="ip">📡 IP camera (RTSP)</button><button data-t="ph">📱 Phone camera</button><button data-t="vset">🎬 Virtual set</button><button data-t="pl">▤ Playlist</button><button data-t="ppt">📊 PowerPoint</button><button data-t="ndi">🔗 NDI</button></div>
     <div class="dr">
       <div data-p="cam">
         <label class="fld">Camera / capture card<select id="camSel"></select></label>
@@ -285,6 +298,17 @@ body[data-max=audio] .strip{width:110px}
         <p id="camMsg" class="note" style="margin-top:10px"></p>
         <div class="row"><button id="camRefresh">↻ Refresh list</button><span class="flex"></span><button id="camAdd" class="primary">OK</button></div>
       </div>
+      <div data-p="zoom" hidden><div id="zoomDesk"><p style="margin-top:0">Sign in to Zoom and join a meeting inside this software, then bring the meeting into the mixer as an input. You stay signed in next time.</p>
+        <label class="fld">Meeting link or ID (optional)<input id="zoomLink" type="text" placeholder="https://zoom.us/j/123456789?pwd=…  or  123 456 7890"></label>
+        <label class="fld">Passcode (only if the link does not include it)<input id="zoomPwd" type="text"></label>
+        <div class="row"><button id="zoomOpen" class="primary">Open Zoom (sign in / join)</button><label>Window size <select id="zoomSz"><option value="1280x720">1280 × 720</option><option value="1920x1080">1920 × 1080</option></select></label><button id="zoomOff">Close Zoom</button></div>
+        <label class="chk" style="margin-top:8px"><input type="checkbox" id="zoomAud" checked> Also bring the meeting's sound into the mixer (the computer's sound, Windows)</label>
+        <p class="note">Keep the Zoom window open while you use it, and do not minimise it. The computer's sound includes everything you hear, so turn off “Monitor” in the audio mixer or use headphones to avoid an echo. Zoom's own toolbars show in the picture: crop them away in the input settings or in a layout.</p>
+        <div class="row"><span class="flex"></span><button id="zoomAdd" class="primary">Use the Zoom window as an input</button></div></div>
+        <p id="zoomWeb" hidden>Zoom needs the desktop app.</p></div>
+      <div data-p="layout" hidden><p style="margin-top:0">A layout puts several inputs on one screen, for example a speaker with the slides beside them. Arrange them with the mouse, crop them, and put the layout on air like any other input.</p>
+        <label class="fld">Name<input id="lyNew" type="text"></label><label class="fld">Start from<select id="lyNewPreset"></select></label>
+        <div class="row"><span class="flex"></span><button id="lyCreate" class="primary">Create and arrange</button></div></div>
       <div data-p="mic" hidden><p style="margin-top:0">Add a microphone or audio interface as its own channel in the audio mixer. It goes into the livestream and recordings, and you can add as many as you need.</p>
         <label class="fld">Microphone / audio input<select id="micSel"></select></label><label class="fld">Name (optional)<input id="micName" type="text" placeholder="for example Pastor, Choir, Lectern"></label>
         <p id="micMsg" class="note" style="margin-top:10px"></p><div class="row"><button id="micRefresh">↻ Refresh list</button><span class="flex"></span><button id="micAdd" class="primary">OK</button></div></div>
@@ -314,7 +338,7 @@ body[data-max=audio] .strip{width:110px}
 </div></div>
 
 <div class="modal" id="setModal" hidden><div class="dlg lg"><div class="dh">Settings<button data-close>✕</button></div>
-  <div class="tabs2" id="setTabs"><button data-st="str" class="on">Streaming</button><button data-st="rec">Recording</button><button data-st="keys">Keyboard shortcuts</button><button data-st="lang">Languages</button><button data-st="ndi">NDI</button><button data-st="voice">Voice</button><button data-st="vid">Video</button></div>
+  <div class="tabs2" id="setTabs"><button data-st="str" class="on">Streaming</button><button data-st="rec">Recording</button><button data-st="keys">Keyboard shortcuts</button><button data-st="out">Output screens</button><button data-st="look">Appearance</button><button data-st="lang">Languages</button><button data-st="ndi">NDI</button><button data-st="voice">Voice</button><button data-st="vid">Video</button></div>
   <div class="dbody">
     <div data-sp="str"><p id="strNote" style="color:var(--orange);margin:0 0 10px" hidden></p><div id="dests"></div>
       <p class="note">Paste the server URL and stream key from each platform’s live-streaming page. Twitch shows a list of nearby servers to choose from. Use the eye button to show or hide a key. Keys are saved on this PC only.</p>
@@ -327,6 +351,29 @@ body[data-max=audio] .strip{width:110px}
       <label class="fld">Quality<select id="recQ"><option value="4000">Good (4 Mbps)</option><option value="8000">High (8 Mbps)</option><option value="12000">Very high (12 Mbps)</option></select></label>
       <p id="recNote" class="note" style="margin-top:10px"></p><div class="row"><button id="recSave" class="primary">Save</button></div></div>
     <div data-sp="keys" hidden><p class="note" style="margin-top:0">Click <b>Set</b>, then press the key (or key combination) you want. Shortcuts work whenever you are not typing in a box.</p><table class="kt" id="keyTbl"></table><div class="row"><button id="keyReset">Reset all to defaults</button></div></div>
+    <div data-sp="out" hidden>
+      <h3 style="margin:0 0 6px">Screens and projectors</h3>
+      <p id="outNote" class="note" hidden>Choosing a display works in the desktop app. Here the outputs open as normal windows.</p>
+      <div class="row" style="margin-top:0"><b id="dispCount"></b><button id="dispRefresh">↻ Refresh</button><span class="note">Screens you plug in or unplug are noticed automatically.</span></div>
+      <div id="dispList" class="dlist"></div>
+      <div class="fxsec"><h3>Projector: verses, lyrics and slides</h3>
+        <div class="row" style="margin-top:4px"><label>Show on <select id="outPT"></select></label><span id="outPC" class="row" hidden style="margin:0"><label>X <input type="number" data-f="x" style="width:70px"></label><label>Y <input type="number" data-f="y" style="width:70px"></label><label>Width <input type="number" data-f="w" style="width:80px"></label><label>Height <input type="number" data-f="h" style="width:80px"></label></span></div>
+        <div class="row"><button id="outPGo" class="primary">Show on this screen</button><span id="outPS" class="note">Not showing</span></div><p class="note" style="margin:6px 0 0">Fills the whole screen with sharp text at the screen's own resolution. Press Esc on that screen, or use the button, to close it.</p></div>
+      <div class="fxsec"><h3>Program: the mixed video</h3>
+        <div class="row" style="margin-top:4px"><label>Show on <select id="outGT"></select></label><span id="outGC" class="row" hidden style="margin:0"><label>X <input type="number" data-f="x" style="width:70px"></label><label>Y <input type="number" data-f="y" style="width:70px"></label><label>Width <input type="number" data-f="w" style="width:80px"></label><label>Height <input type="number" data-f="h" style="width:80px"></label></span></div>
+        <div class="row"><button id="outGGo" class="primary">Show on this screen</button><span id="outGS" class="note">Not showing</span></div><p class="note" style="margin:6px 0 0">Shows the live mix full screen. Its sharpness follows the Output resolution (Settings › Video): choose 1080p or higher for a large projector.</p></div>
+    </div>
+    <div data-sp="look" hidden>
+      <h3 style="margin:0 0 8px">Appearance</h3>
+      <div id="themeBox" class="themes">
+        <button data-t="dark"><span class="sw sw-dark"></span>Dark</button><button data-t="classic"><span class="sw sw-classic"></span>Classic</button><button data-t="light"><span class="sw sw-light"></span>Bright</button><button data-t="system"><span class="sw sw-system"></span>System</button>
+      </div>
+      <p class="note">System follows the light or dark setting of Windows.</p>
+      <h3 style="margin:16px 0 6px">Window</h3>
+      <label class="chk"><input type="checkbox" id="winTop"> Keep this window on top of other programs</label>
+      <p id="winNote" class="note" hidden>This switch works in the desktop app.</p>
+      <p class="note">Streaming, recording and the mixer keep running at full speed even when another program is in front or this window is covered, so you can work in other programs during a live event. “Keep on top” is only for when you want to see this window above everything else.</p>
+    </div>
     <div data-sp="lang" hidden>
       <h3 style="margin:0 0 6px">Bible translations</h3><div id="trList"></div>
       <div class="row"><button id="trImport" class="primary">Import a Bible…</button><span class="note">Formats: JSON, text lines, CSV, OSIS or Zefania XML, USFM (or a .zip of USFM files). Only import Bibles you have the right to use.</span></div>
@@ -345,7 +392,7 @@ body[data-max=audio] .strip{width:110px}
       <div class="row"><div class="meter-h"><i id="voLevel"></i></div><button id="voTest">Test microphone</button></div>
       <p id="voEngine" class="note" style="margin-top:12px"></p><p id="voNote" class="note"></p>
       <div class="row"><button id="voSave" class="primary">Save</button></div></div>
-    <div data-sp="vid" hidden><label class="fld">Output resolution (program, recording and streaming)<select id="mRes"><option value="1280x720">1280 × 720 (720p)</option><option value="1920x1080">1920 × 1080 (1080p)</option></select></label><p class="note" style="margin-top:10px">720p is recommended for most computers and internet connections.</p></div>
+    <div data-sp="vid" hidden><label class="fld">Output resolution (program, recording and streaming)<select id="mRes"><option value="1280x720">1280 × 720 (720p)</option><option value="1920x1080">1920 × 1080 (1080p)</option><option value="2560x1440">2560 × 1440 (1440p, powerful computers)</option><option value="3840x2160">3840 × 2160 (4K, very powerful computers, for a screen or projector only)</option></select></label><p class="note" style="margin-top:10px">720p is recommended for most computers and internet connections. Streaming and recording at 1440p or 4K needs a very powerful computer.</p></div>
   </div>
 </div></div>
 
@@ -354,6 +401,23 @@ body[data-max=audio] .strip{width:110px}
   <div><b>3 · Countdown</b><div class="row"><input id="cdLabel" type="text" placeholder="Label, for example: Service starts in"><input id="cdMin" type="number" min="1" max="180" value="10" style="width:70px"><span>min</span><button id="cdStart">Start</button><button id="cdReset">Reset</button></div></div>
   <p class="note" style="margin:0">Overlay 1 is the scripture and lyrics layer, overlay 4 is the Titles tab.</p></div></div></div>
 
+<div class="modal" id="lyModal" hidden><div class="dlg" style="width:min(1240px,98vw)"><div class="dh"><span>Layout: arrange the inputs</span><button data-close id="lyX">✕</button></div>
+  <div class="lybody">
+    <div class="lyleft"><canvas id="lyCanvas" width="960" height="540"></canvas>
+      <div class="row" style="margin:8px 0 0"><label class="chk"><input type="checkbox" id="lySnap" checked> Snap to edges</label><button id="lyCropMode" title="When on, dragging an edge crops the picture instead of resizing it">✂ Crop mode</button><span class="note">Drag a box to move it. Drag its orange squares to resize (Shift keeps the shape). Arrow keys nudge.</span></div>
+      <div class="row"><label>Name <input id="lyName" type="text" style="width:160px"></label><label>Background <input id="lyBg" type="color" value="#000000"></label><label>Preset <select id="lyPreset"></select></label><button id="lyPresetGo">Apply preset</button></div></div>
+    <div class="lyright">
+      <h3 style="margin:0 0 6px">Inputs in this layout</h3><div id="lyList"></div>
+      <div class="row"><select id="lyAddSel" style="flex:1"></select><button id="lyAdd">＋ Add</button></div>
+      <div id="lyProps" class="off"><h3 style="margin:12px 0 6px">Selected input</h3>
+        <label class="fld">Input<select id="lySrc"></select></label>
+        <div class="grid4"><label>X %<input type="number" id="ly_x" step="0.5"></label><label>Y %<input type="number" id="ly_y" step="0.5"></label><label>Width %<input type="number" id="ly_w" step="0.5"></label><label>Height %<input type="number" id="ly_h" step="0.5"></label></div>
+        <label class="fld">Picture<select id="lyFit"><option value="fill">Fill the box (crops the edges)</option><option value="fit">Fit (show everything)</option><option value="stretch">Stretch</option></select></label>
+        <div class="grid4"><label>Crop left %<input type="number" id="ly_cl" min="0" max="95" step="0.5"></label><label>Crop top %<input type="number" id="ly_ct" min="0" max="95" step="0.5"></label><label>Crop right %<input type="number" id="ly_cr" min="0" max="95" step="0.5"></label><label>Crop bottom %<input type="number" id="ly_cb" min="0" max="95" step="0.5"></label></div>
+        <div class="grid4"><label>Zoom %<input type="number" id="ly_zoom" min="100" max="500" step="5"></label><label>Move left/right<input type="number" id="ly_px" step="1"></label><label>Move up/down<input type="number" id="ly_py" step="1"></label><label>Opacity %<input type="number" id="ly_op" min="0" max="100"></label></div>
+        <div class="grid4"><label>Border<input type="number" id="ly_bw" min="0" max="40"></label><label>Border colour<input type="color" id="lyBc" value="#ffffff"></label><label>Round corners %<input type="number" id="ly_round" min="0" max="50"></label></div>
+      </div></div></div>
+  <div class="df"><span class="note" style="margin-right:auto">The preview is the real picture. If this layout is on air, you see your changes live.</span><button id="lyDone" class="primary">Done</button></div></div></div>
 <div class="modal" id="inModal" hidden><div class="dlg"><div class="dh"><span id="inTitle">Input settings</span><button data-close>✕</button></div>
   <div class="inprev"><canvas id="inPrev" width="640" height="360"></canvas><label class="cmp"><input type="checkbox" id="inCmp"> Compare original and adjusted</label></div>
   <div class="tabs2" id="inTabs"><button data-et="gen" class="on">General</button><button data-et="pic">Picture</button><button data-et="key">Chroma key</button><button data-et="aud">Audio</button><button data-et="vs" id="inVsTab" hidden>Virtual set</button></div>
@@ -439,14 +503,14 @@ function paint(el, st) {
 }
 
 if (location.hash === "#program") {
-  document.body.classList.add("output");
+  document.body.classList.add("output"); addEventListener("keydown", (e) => { if (e.key === "Escape") window.close(); });
   const v = document.createElement("video"); v.autoplay = true; v.muted = true;
   v.style.cssText = "position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000";
   document.body.appendChild(v); try { v.srcObject = window.opener.SAI_STREAM; } catch (e) {}
   return;
 }
 if (isOutput) {
-  document.body.classList.add("output");
+  document.body.classList.add("output"); addEventListener("keydown", (e) => { if (e.key === "Escape") window.close(); });
   const out = $("#out"); out.hidden = false;
   try { const saved = JSON.parse(localStorage.getItem("sai-state")); if (saved) paint(out, saved); } catch (e) {}
   bc.onmessage = (m) => { if (m.data.type === "state") paint(out, m.data.st); };
@@ -863,7 +927,7 @@ $("#strips").addEventListener("click", (e) => {
 
 /* ---------- inputs ---------- */
 const defTx = () => ({ hue: 0, zoom: 100, panx: 0, pany: 0, cl: 0, cr: 0, ct: 0, cb: 0, flip: false, bri: 100, con: 100, sat: 100, key: { on: false, color: "#00ff00", sim: 40, smooth: 12 } });
-const KIND = { cam: "CAMERA", vid: "VIDEO", img: "IMAGE", aud: "AUDIO", screen: "SCREEN", ip: "IP CAM", phone: "PHONE", ndi: "NDI", mic: "MICROPHONE", vset: "VIRTUAL SET", playlist: "PLAYLIST", deck: "SLIDES" };
+const KIND = { cam: "CAMERA", vid: "VIDEO", img: "IMAGE", aud: "AUDIO", screen: "SCREEN", ip: "IP CAM", phone: "PHONE", ndi: "NDI", mic: "MICROPHONE", zoom: "ZOOM", layout: "LAYOUT", vset: "VIRTUAL SET", playlist: "PLAYLIST", deck: "SLIDES" };
 function addSource(name, el, stream, kind = "cam", extra = {}) {
   const s = Object.assign({ id: ++M.n, name, el, stream, kind, tx: defTx(), vol: 80, muted: false, hasAudio: false }, extra);
   const tracks = stream ? stream.getAudioTracks() : [];
@@ -1024,7 +1088,7 @@ let fc = 0; setInterval(() => { $("#sFps").textContent = "FPS " + (M.frames - fc
 function selectAddTab(t) {
   document.querySelectorAll("#addList button").forEach((x) => x.classList.toggle("on", x.dataset.t === t));
   document.querySelectorAll("#addModal [data-p]").forEach((p) => (p.hidden = p.dataset.p !== t));
-  if (t === "cam") loadDevices(); else if (t === "vset") fillVsCam(); else if (t === "ndi") ndiRefresh(); else if (t === "mic") micRefresh();
+  if (t === "layout") layoutPane(); if (t === "cam") loadDevices(); else if (t === "vset") fillVsCam(); else if (t === "ndi") ndiRefresh(); else if (t === "mic") micRefresh();
 }
 document.querySelectorAll("#addList button").forEach((b) => (b.onclick = () => selectAddTab(b.dataset.t)));
 $("#addInput").onclick = () => { openModal("#addModal"); selectAddTab(document.querySelector("#addList .on").dataset.t); };
@@ -1182,6 +1246,7 @@ function sliders(box, defs, get, set) {
   box.oninput = (e) => { const k = e.target.dataset.k; if (!k) return; const v = +e.target.value; set(k, v); e.target.nextElementSibling.textContent = v + defs.find((d) => d[1] === k)[4]; };
 }
 function openEditor(s) {
+  if (s && s.kind === "layout") return lyOpen(s);
   M.edit = s; const t = s.tx;
   $("#inTitle").textContent = "Input settings · " + s.name; $("#inName").value = s.name;
   $("#inVid").hidden = s.kind !== "vid"; if (s.kind === "vid") $("#inLoop").checked = s.el.loop;
@@ -1508,7 +1573,7 @@ function openSettings(t = "str") {
   document.querySelectorAll("#setTabs button").forEach((b) => b.classList.toggle("on", b.dataset.st === t));
   document.querySelectorAll("[data-sp]").forEach((p) => (p.hidden = p.dataset.sp !== t));
   if (t === "str") { renderDests(); $("#strNote").textContent = DESK ? "" : "Streaming needs the desktop app. This web version can record but cannot stream."; $("#strNote").hidden = DESK; }
-  if (t === "rec") fillRec(); if (t === "keys") renderKeys(); if (t === "voice") fillVoice(); if (t === "ndi") fillNdi(); if (t === "lang") fillLang(); openModal("#setModal");
+  if (t === "rec") fillRec(); if (t === "keys") renderKeys(); if (t === "voice") fillVoice(); if (t === "look") fillAppearance(); if (t === "out") fillOut(); if (t === "ndi") fillNdi(); if (t === "lang") fillLang(); openModal("#setModal");
 }
 document.querySelectorAll("#setTabs button").forEach((b) => (b.onclick = () => openSettings(b.dataset.st)));
 $("#mSettings").onclick = () => openSettings("str"); $("#mStreamCfg").onclick = () => openSettings("str");
@@ -1535,6 +1600,23 @@ $("#dests").addEventListener("click", (e) => {
 const saveSC = () => { SC.kbps = $("#strQ").value; SC.fps = $("#strFps").value; try { localStorage.setItem("sai-stream", JSON.stringify(SC)); } catch (e) {} };
 $("#strSave").onclick = () => { saveSC(); closeModals(); }; $("#strGo").onclick = () => { saveSC(); closeModals(); startStream(); };
 $("#mStream").onclick = () => (M.str ? stopStream() : startStream());
+/* The recorder hands video to the app in small pieces. The queue is watched: if the computer cannot keep up, the backlog is dropped and the stream
+   jumps back to live, instead of running minutes behind. */
+function beginRecorder(s) {
+  const gen = ++s.gen; s.rec = new MediaRecorder(s.ms, { mimeType: s.mime, videoBitsPerSecond: Math.round(+SC.kbps * 1500) });
+  s.rec.ondataavailable = (e) => {
+    if (!e.data.size || s.gen !== gen) return; s.pending++;
+    s.chain = s.chain.then(async () => { if (s.gen !== gen) return; const x = await postJ("/stream/chunk", e.data); if (x.status === 409 && s.gen === gen && !s.resyncing) throw 0; }).catch(() => { if (M.str === s && s.gen === gen && !s.resyncing) stopStream(true); }).finally(() => { s.pending = Math.max(0, s.pending - 1); });
+  };
+  s.rec.start(250);
+}
+async function resyncStream(s, why) {
+  if (!s || s.resyncing || M.str !== s) return false; s.resyncing = true; s.lastResync = Date.now(); s.lagHigh = 0;
+  try { s.gen++; try { s.rec.stop(); } catch (e) {} s.chain = Promise.resolve(); s.pending = 0; const r = await postJ("/stream/resync", "{}"); if (!r.ok) throw new Error("resync refused"); if (M.str === s) { beginRecorder(s); s.resyncs++; } return true; }
+  catch (e) { if (M.str === s) stopStream(true, "The stream could not catch up with live."); return false; }
+  finally { s.resyncing = false; }
+}
+M.streamResync = () => resyncStream(M.str, "test");
 async function startStream() {
   if (!DESK) return openSettings("str");
   const urls = SC.dests.filter((d) => d.on && d.url && d.key.trim()).map((d) => d.url.trim().replace(/\/+$/, "") + "/" + d.key.trim());
@@ -1543,19 +1625,19 @@ async function startStream() {
   if (!r.ok) { const e = await r.json().catch(() => ({})); return toast(e.error || "Could not start streaming.", 8000); }
   audioInit(); if (M.ac.state === "suspended") M.ac.resume();
   const ms = new MediaStream([...window.SAI_STREAM.getVideoTracks(), ...M.dest.stream.getAudioTracks()]), mime = ["video/webm;codecs=vp8,opus", "video/webm"].find((m) => MediaRecorder.isTypeSupported(m));
-  const s = (M.str = { rec: new MediaRecorder(ms, { mimeType: mime, videoBitsPerSecond: Math.round(+SC.kbps * 1500) }), chain: Promise.resolve(), n: urls.length });
-  s.rec.ondataavailable = (e) => { if (e.data.size) s.chain = s.chain.then(() => postJ("/stream/chunk", e.data).then((x) => { if (x.status === 409) throw 0; })).catch(() => { if (M.str === s) stopStream(true); }); };
-  s.rec.start(250); $("#mStream").textContent = "■ Stop"; $("#mStream").classList.add("rec");
+  const s = (M.str = { ms, mime, rec: null, gen: 0, pending: 0, chain: Promise.resolve(), n: urls.length, resyncs: 0, lastResync: Date.now(), lagHigh: 0, resyncing: false });
+  beginRecorder(s); $("#mStream").textContent = "■ Stop"; $("#mStream").classList.add("rec");
   s.poll = setInterval(async () => {
     let j; try { j = await (await fetch("/stream/status")).json(); } catch (e) { return; }
     if (!j.running) return stopStream(true, j.error);
-    const sp = /speed=\s*([\d.]+)x/.exec(j.last), slow = sp && +sp[1] < 0.9;
+    const sp = /speed=\s*([\d.]+)x/.exec(j.last), slow = sp && +sp[1] < 0.9, lag = Math.max(j.lag || 0, s.pending * 0.25);
+    s.lagHigh = lag > 5 ? s.lagHigh + 1 : 0; if (s.lagHigh >= 3 && !s.resyncing && Date.now() - s.lastResync > 20000) resyncStream(s, "lag");
     const ds = j.dests || [], word = { connecting: "connecting…", retrying: "reconnecting…", failed: "could not connect, check the stream key" }, bad = ds.map((d, i) => ({ d, i })).filter((x) => x.d.state !== "live"), rec = ds.reduce((n, d) => n + (d.reconnects || 0), 0), dnote = bad.length ? " · ⚠ " + bad.map((x) => `destination ${x.i + 1} ${word[x.d.state] || ""}`).join(", ") : "";
-    $("#sStream").innerHTML = `<b class="live">● LIVE ${mmss(j.seconds * 1000)}</b> · ${s.n} destination${s.n > 1 ? "s" : ""}${sp ? " · speed " + sp[1] + "x" : ""}${slow ? " ⚠ too slow for this PC or connection, lower the bitrate" : ""}${dnote}${rec ? " · reconnected " + rec + "×" : ""}${j.error && !bad.length ? " ⚠ " + esc(j.error.slice(0, 90)) : ""}`;
+    $("#sStream").innerHTML = `<b class="live">● LIVE ${mmss(j.seconds * 1000)}</b> · ${s.n} destination${s.n > 1 ? "s" : ""}${sp ? " · speed " + sp[1] + "x" : ""}${slow ? " ⚠ too slow for this PC or connection, lower the bitrate" : ""}${lag > 2 ? ` ⚠ ${Math.round(lag)} s behind, catching up` : ""}${s.resyncs ? ` · jumped back to live ${s.resyncs}×` : ""}${dnote}${rec ? " · reconnected " + rec + "×" : ""}${j.error && !bad.length ? " ⚠ " + esc(j.error.slice(0, 90)) : ""}`;
   }, 1000);
 }
 async function stopStream(failed, why) {
-  const s = M.str; if (!s) return; M.str = null; clearInterval(s.poll); try { s.rec.stop(); } catch (e) {}
+  const s = M.str; if (!s) return; M.str = null; s.gen++; clearInterval(s.poll); try { s.rec.stop(); } catch (e) {}
   await postJ("/stream/stop", "").catch(() => {}); $("#mStream").textContent = "Stream"; $("#mStream").classList.remove("rec"); $("#sStream").textContent = "";
   if (failed) toast("Streaming stopped. " + (why || "The connection to the streaming server was lost."), 10000);
 }
@@ -1927,6 +2009,8 @@ function captureProject() {
     else if (s.kind === "ip") o.url = s.ipUrl; else if (s.kind === "ndi") o.ndiName = s.ndiName;
     else if (s.kind === "vset") Object.assign(o, { cam: idx(M.src.find((x) => x.id === s.cam)), bg: s.bg, bgData: s.bgData || "", pos: s.pos, key: s.vsKey });
     else if (s.kind === "playlist") Object.assign(o, { items: s.items.map((i) => ({ name: i.name, type: i.type, path: i.path || "", dur: i.dur })), loop: s.loop });
+    else if (s.kind === "zoom") Object.assign(o, { aud: !!s.zoomAud });
+    else if (s.kind === "layout") Object.assign(o, { bgc: s.bgc, layers: s.layers.map((l) => ({ ...l, src: 0, srcIdx: idx(M.src.find((x) => x.id === l.src)) })) });
     else if (s.kind === "deck") Object.assign(o, { path: s.pptPath || "", com: !!s.pptCom, idx: s.idx });
     return o;
   });
@@ -1958,6 +2042,8 @@ async function restoreInput(o, made) {
   if (o.kind === "ndi") { const s = await addNdi(o.ndiName); s.name = o.name; return s; }
   if (o.kind === "vset") { const cam = made[o.cam]; if (!cam) throw new Error("its camera input is missing"); let bgImg = null; if (o.bgData) { bgImg = new Image(); await new Promise((r) => { bgImg.onload = r; bgImg.src = o.bgData; }); } const s = makeVset(o.name, cam.id, o.bg, bgImg); s.bgData = o.bgData || ""; s.pos = o.pos || "wide"; Object.assign(s.vsKey, o.key || {}); return s; }
   if (o.kind === "playlist") { const s = newPlaylist(o.name); s.loop = o.loop !== false; let lost = 0; for (const i of o.items || []) { if (!i.path || !DESK) { lost++; continue; } s.items.push({ name: i.name, type: i.type, url: fileUrl(i.path), path: i.path, dur: i.dur }); } if (s.items.length) plSet(s, 0); if (lost) toast(`${lost} playlist file${lost === 1 ? "" : "s"} could not be found again.`, 6000); return s; }
+  if (o.kind === "zoom") { if (!DESK) throw new Error("Zoom needs the desktop app"); const r = await window.sai.zoomOpen({ show: false }); await sleepMs(700); return addZoom(r.id, o.aud, o.name); }
+  if (o.kind === "layout") { const s = makeLayout(o.name); s.bgc = o.bgc || "#000000"; s._pending = (o.layers || []).map((l) => ({ ...l })); return s; }
   if (o.kind === "deck") { if (!o.path || !DESK) throw new Error("the PowerPoint file location was not saved"); const b = await (await fetch(fileUrl(o.path))).blob(); const d = await importPptxFile(new File([b], baseName(o.path)), o.com); if (!d) throw new Error("the PowerPoint file could not be read"); d.pptPath = o.path; d.pptCom = !!o.com; d.name = o.name; deckGo(d, o.idx || 0); return d; }
   throw new Error("this kind of input must be added again (" + o.kind + ")");
 }
@@ -1988,6 +2074,7 @@ async function loadProject(p, info = {}) {
     s.tx = Object.assign(defTx(), o.tx || {}); s.tx.key = Object.assign(defTx().key, (o.tx || {}).key || {}); s.vol = o.vol ?? 80; s.muted = !!o.muted; if (o.name) s.name = o.name;
     for (let t = 0; t < 40 && s.hasAudio && !s.strip; t++) await sleepMs(100); if (s.strip && o.fx) { s.strip.fx = JSON.parse(JSON.stringify(o.fx)); s.strip.apply(); } setFader(s);
   }
+  for (const s of M.src) if (s._pending) { s.layers = s._pending.map((l) => ({ ...l, src: l.srcIdx >= 0 && made[l.srcIdx] ? made[l.srcIdx].id : 0 })); delete s._pending; } // layouts point at inputs by position; now they all exist
   M.pgm = made[p.pgm] || M.src[0] || null; M.pre = made[p.pre] || M.src.find((x) => x !== M.pgm) || M.pgm; M.fade = null; renderSrc(); renderStrips(); fillMonDevices();
   if (info.name) { PROJ.name = info.name; PROJ.path = info.path || ""; showProj(); }
   return { restored: M.src.length, missing };
@@ -2160,6 +2247,233 @@ M.hymns = { install: installHymns, remove: removeHymns, state: () => HYMN.state,
 hymnStatus();
 if (HYMN.state === "yes") loadHymns().catch(() => {});
 else if (HYMN.state === "" && !/e2e/.test(location.search)) setTimeout(() => { if (!document.querySelector(".modal:not([hidden])")) openModal("#hymnModal"); }, 2500);
+
+
+/* ---------- lyrics of the song on screen: click a verse or chorus to change what is live ---------- */
+let lyrKey = "";
+function renderLyrics() {
+  const box = $("#lyrics"), d = S.deck; if (!d || !d.slides) { box.hidden = true; lyrKey = ""; return; }
+  box.hidden = false; const key = d.id + "|" + d.slides.length;
+  if (key !== lyrKey) { lyrKey = key; $("#lyrTitle").textContent = d.title; $("#lyrList").innerHTML = d.slides.map((t, i) => `<div class="lyr" data-i="${i}"><span class="n">${i + 1}</span><span class="t">${esc(t)}</span></div>`).join(""); }
+  $("#lyrList").querySelectorAll(".lyr").forEach((el) => el.classList.toggle("on", +el.dataset.i === d.i && !S.blank));
+  const on = $("#lyrList .lyr.on"); if (on) on.scrollIntoView({ block: "nearest" });
+}
+$("#lyrList").addEventListener("click", (e) => { const el = e.target.closest(".lyr"); if (!el || !S.deck) return; S.deck.i = +el.dataset.i; S.blank = false; publish(); renderLib(); });
+$("#lyrList").addEventListener("keydown", (e) => { if (!S.deck) return; if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const i = Math.max(0, Math.min(S.deck.slides.length - 1, S.deck.i + (e.key === "ArrowDown" ? 1 : -1))); S.deck.i = i; S.blank = false; publish(); renderLib(); } });
+{ const _send = send; send = function (st) { const r = _send(st); try { renderLyrics(); } catch (e) {} return r; }; }
+renderLyrics();
+
+/* ---------- window behaviour: keep on top, keep running smoothly in the background ---------- */
+let WIN = { top: false }; try { WIN = Object.assign(WIN, JSON.parse(localStorage.getItem("sai-win"))); } catch (e) {}
+async function applyOnTop(on, quiet) { WIN.top = !!on; try { localStorage.setItem("sai-win", JSON.stringify(WIN)); } catch (e) {} if (window.sai && window.sai.alwaysOnTop) { const r = await window.sai.alwaysOnTop(!!on); if (!quiet) toast(r ? "This window now stays on top of other programs." : "This window no longer stays on top."); } }
+$("#winTop").onchange = (e) => applyOnTop(e.target.checked);
+function fillAppearance() { $("#winTop").checked = !!WIN.top; $("#winTop").disabled = !(window.sai && window.sai.alwaysOnTop); $("#winNote").hidden = !!(window.sai && window.sai.alwaysOnTop); }
+if (WIN.top && window.sai && window.sai.alwaysOnTop) applyOnTop(true, true);
+M.win = { apply: applyOnTop, get: () => WIN };
+
+/* ---------- themes: dark, classic, bright, system ---------- */
+let THEME = "dark"; try { THEME = localStorage.getItem("sai-theme") || "dark"; } catch (e) {}
+const themeMq = window.matchMedia("(prefers-color-scheme: light)");
+function applyTheme(t) {
+  THEME = t; try { localStorage.setItem("sai-theme", t); } catch (e) {}
+  document.documentElement.dataset.theme = t === "system" ? (themeMq.matches ? "light" : "dark") : t; document.documentElement.dataset.themePref = t;
+  document.querySelectorAll("#themeBox [data-t]").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+}
+themeMq.addEventListener("change", () => { if (THEME === "system") applyTheme("system"); });
+$("#themeBox").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) applyTheme(b.dataset.t); });
+applyTheme(THEME); M.theme = { apply: applyTheme, get: () => THEME };
+
+
+/* ---------- output screens: choose which display the projector and program outputs use ---------- */
+let OUT = { presentation: { target: "secondary", custom: { x: 0, y: 0, w: 1920, h: 1080 }, on: false }, program: { target: "window", custom: { x: 0, y: 0, w: 1920, h: 1080 }, on: false } };
+try { const o = JSON.parse(localStorage.getItem("sai-out")); if (o) for (const k of ["presentation", "program"]) if (o[k]) OUT[k] = Object.assign(OUT[k], o[k], { on: false }); } catch (e) {}
+const saveOut = () => { try { localStorage.setItem("sai-out", JSON.stringify(OUT)); } catch (e) {} };
+let DISPS = [];
+const OUT_NAME = { presentation: "Projector (verses, lyrics and slides)", program: "Program (the mixed video)" };
+const OUT_ID = { presentation: "outP", program: "outG" };
+function targetOptions(sel) {
+  return `<option value="primary">Main display</option><option value="secondary">Second display (if connected)</option>${DISPS.map((d) => `<option value="d:${d.id}">${esc(d.name)} · ${d.width}×${d.height}</option>`).join("")}<option value="custom">Custom area…</option><option value="window">Normal window</option>`;
+}
+function renderDisplays() {
+  $("#dispCount").textContent = DESK && window.sai && window.sai.displays ? `${DISPS.length} display${DISPS.length === 1 ? "" : "s"} detected` : "Display choice needs the desktop app";
+  $("#dispList").innerHTML = DISPS.map((d) => `<div class="disp${d.primary ? " main" : ""}"><div class="dmon" style="aspect-ratio:${d.bounds.width}/${d.bounds.height}">${esc(d.name.replace(/\D+/g, "") || "1")}</div><div><b>${esc(d.name)}</b><div class="note">${d.width} × ${d.height} pixels${d.scale !== 1 ? ` · scaled ${Math.round(d.scale * 100)}%` : ""}${d.hz ? ` · ${d.hz} Hz` : ""}</div></div></div>`).join("");
+  for (const k of ["presentation", "program"]) { const sel = $("#" + OUT_ID[k] + "T"), cur = OUT[k].target; sel.innerHTML = targetOptions(); sel.value = [...sel.options].some((o) => o.value === cur) ? cur : "primary"; OUT[k].target = sel.value; $("#" + OUT_ID[k] + "C").hidden = sel.value !== "custom"; }
+  outStatus();
+}
+function outStatus() {
+  for (const k of ["presentation", "program"]) { const id = OUT_ID[k]; $("#" + id + "S").textContent = OUT[k].on ? "● Showing now" : "Not showing"; $("#" + id + "S").className = OUT[k].on ? "live" : "note"; $("#" + id + "Go").textContent = OUT[k].on ? "Close this output" : "Show on this screen"; }
+}
+async function refreshDisplays() { if (window.sai && window.sai.displays) { try { DISPS = await window.sai.displays(); } catch (e) {} } renderDisplays(); }
+async function openOut(kind) {
+  const url = location.href.split("#")[0] + (kind === "program" ? "#program" : "#output"), name = kind === "program" ? "sai-program" : "sai-out";
+  if (window.sai && window.sai.placeOutput) { await window.sai.closeOutput(kind); await window.sai.placeOutput({ kind, target: OUT[kind].target, custom: OUT[kind].custom }); }
+  const w = window.open(url, name, "popup,width=1280,height=720"); if (!w) return toast("The output window could not be opened.", 6000);
+  OUT[kind].on = true; saveOut(); outStatus();
+}
+async function closeOut(kind) { if (window.sai && window.sai.closeOutput) await window.sai.closeOutput(kind); else { try { window.open("", kind === "program" ? "sai-program" : "sai-out").close(); } catch (e) {} } OUT[kind].on = false; outStatus(); }
+const toggleOut = (kind) => (OUT[kind].on ? closeOut(kind) : openOut(kind));
+for (const k of ["presentation", "program"]) {
+  const id = OUT_ID[k];
+  $("#" + id + "T").onchange = (e) => { OUT[k].target = e.target.value; $("#" + id + "C").hidden = e.target.value !== "custom"; saveOut(); if (OUT[k].on) openOut(k); };
+  for (const f of ["x", "y", "w", "h"]) $("#" + id + "C [data-f=" + f + "]").onchange = (e) => { OUT[k].custom[f] = +e.target.value || 0; saveOut(); if (OUT[k].on && OUT[k].target === "custom") openOut(k); };
+  $("#" + id + "Go").onclick = () => toggleOut(k);
+}
+$("#dispRefresh").onclick = refreshDisplays;
+if (window.sai && window.sai.onDisplays) { window.sai.onDisplays((d) => { DISPS = d; renderDisplays(); toast("A change in the connected screens was detected.", 4000); }); window.sai.onOutputClosed((k) => { OUT[k].on = false; outStatus(); }); }
+function fillOut() { $("#outNote").hidden = !!(window.sai && window.sai.displays); for (const k of ["presentation", "program"]) for (const f of ["x", "y", "w", "h"]) $("#" + OUT_ID[k] + "C [data-f=" + f + "]").value = OUT[k].custom[f]; refreshDisplays(); }
+$("#openOut").onclick = () => toggleOut("presentation"); $("#mWin").onclick = () => toggleOut("program");
+M.out = { OUT, open: openOut, close: closeOut, refresh: refreshDisplays, displays: () => DISPS };
+refreshDisplays();
+
+
+/* ---------- layouts (picture in picture): arrange several inputs on one screen with the mouse ---------- */
+const LY_PRESETS = {
+  pip: { name: "Picture in picture", boxes: [[0, 0, 100, 100], [68, 64, 28, 31]] },
+  side: { name: "Side by side", boxes: [[0, 0, 50, 100], [50, 0, 50, 100]] },
+  stack: { name: "Top and bottom", boxes: [[0, 0, 100, 50], [0, 50, 100, 50]] },
+  grid: { name: "Four squares", boxes: [[0, 0, 50, 50], [50, 0, 50, 50], [0, 50, 50, 50], [50, 50, 50, 50]] },
+  strip: { name: "Main picture and a side strip", boxes: [[0, 0, 75, 100], [76, 1, 23, 31], [76, 34, 23, 31], [76, 67, 23, 31]] },
+};
+const newLayer = (src, b) => ({ src: src || 0, x: b[0], y: b[1], w: b[2], h: b[3], fit: "fill", cl: 0, ct: 0, cr: 0, cb: 0, zoom: 100, px: 0, py: 0, bw: 0, bc: "#ffffff", round: 0, op: 100, show: true });
+const lyPool = () => M.src.filter((x) => x.kind !== "layout");
+function drawLayer(ctx, L, W, H) {
+  const s = M.src.find((x) => x.id === L.src); if (!s || !L.show || s.kind === "layout") return; const t = s.tx; let el = s.el;
+  if (t.key && t.key.on) { if (s._kf !== M.frames) { s._kf = M.frames; s._kc = keyed(s.el, t.key, s); } el = s._kc; }
+  const [iw, ih] = dimsOf(el); if (!iw || !ih) return;
+  let sx = (iw * t.cl) / 100, sy = (ih * t.ct) / 100, sw = iw * (1 - (t.cl + t.cr) / 100), sh = ih * (1 - (t.ct + t.cb) / 100);
+  sx += (sw * L.cl) / 100; sy += (sh * L.ct) / 100; sw *= 1 - (L.cl + L.cr) / 100; sh *= 1 - (L.ct + L.cb) / 100; if (sw <= 1 || sh <= 1) return;
+  const bx = (W * L.x) / 100, by = (H * L.y) / 100, bw = (W * L.w) / 100, bh = (H * L.h) / 100; if (bw < 2 || bh < 2) return;
+  let dx = bx, dy = by, dw = bw, dh = bh;
+  if (L.fit === "fit") { const k = Math.min(bw / sw, bh / sh); dw = sw * k; dh = sh * k; dx = bx + (bw - dw) / 2; dy = by + (bh - dh) / 2; }
+  else if (L.fit === "fill") { const k = Math.max(bw / sw, bh / sh), nw = bw / k, nh = bh / k; sx += (sw - nw) / 2; sy += (sh - nh) / 2; sw = nw; sh = nh; }
+  if (L.zoom !== 100 || L.px || L.py) { const z = L.zoom / 100, nw = sw / z, nh = sh / z; sx += (sw - nw) / 2 - (sw * L.px) / 100 / z; sy += (sh - nh) / 2 - (sh * L.py) / 100 / z; sw = nw; sh = nh; }
+  sx = Math.max(0, Math.min(iw - 1, sx)); sy = Math.max(0, Math.min(ih - 1, sy)); sw = Math.min(sw, iw - sx); sh = Math.min(sh, ih - sy);
+  ctx.save(); ctx.globalAlpha = L.op / 100;
+  const rad = (Math.min(dw, dh) * L.round) / 100; ctx.beginPath(); if (rad > 0 && ctx.roundRect) ctx.roundRect(dx, dy, dw, dh, rad); else ctx.rect(dx, dy, dw, dh); ctx.clip();
+  const f = []; if (t.bri !== 100) f.push(`brightness(${t.bri}%)`); if (t.con !== 100) f.push(`contrast(${t.con}%)`); if (t.sat !== 100) f.push(`saturate(${t.sat}%)`); if (t.hue) f.push(`hue-rotate(${t.hue}deg)`); if (f.length) ctx.filter = f.join(" ");
+  if (t.flip) { ctx.translate(dx + dw / 2, 0); ctx.scale(-1, 1); ctx.drawImage(el, sx, sy, sw, sh, -dw / 2, dy, dw, dh); } else ctx.drawImage(el, sx, sy, sw, sh, dx, dy, dw, dh);
+  ctx.restore();
+  if (L.bw > 0) { ctx.save(); ctx.globalAlpha = L.op / 100; ctx.strokeStyle = L.bc; ctx.lineWidth = Math.max(1, (L.bw * W) / 1280); ctx.beginPath(); if (rad > 0 && ctx.roundRect) ctx.roundRect(dx, dy, dw, dh, rad); else ctx.rect(dx, dy, dw, dh); ctx.stroke(); ctx.restore(); }
+}
+function drawLayout(ctx, s, W, H) { ctx.fillStyle = s.bgc || "#000000"; ctx.fillRect(0, 0, W, H); for (const L of s.layers) drawLayer(ctx, L, W, H); }
+function makeLayout(name, preset) {
+  const cv = document.createElement("canvas"); cv.width = pgmC.width || 1280; cv.height = pgmC.height || 720;
+  const s = addSource(name || "Layout", cv, null, "layout", { layers: [], bgc: "#000000" });
+  s.update = () => { if (cv.width !== pgmC.width || cv.height !== pgmC.height) { cv.width = pgmC.width; cv.height = pgmC.height; } drawLayout(cv.getContext("2d"), s, cv.width, cv.height); };
+  if (preset) applyPreset(s, preset); return s;
+}
+function applyPreset(s, key) { const P = LY_PRESETS[key]; if (!P) return; const pool = lyPool(); s.layers = P.boxes.map((b, i) => { const L = newLayer(pool[i] ? pool[i].id : 0, b); if (key === "pip" && i === 1) { L.bw = 3; L.round = 6; } return L; }); }
+/* ----- the editor ----- */
+const LY = { s: null, sel: -1, drag: null, crop: false, snap: true };
+const lyCv = $("#lyCanvas"), lyCtx = lyCv.getContext("2d");
+const LYH = { nw: [0, 0], n: [0.5, 0], ne: [1, 0], e: [1, 0.5], se: [1, 1], s: [0.5, 1], sw: [0, 1], w: [0, 0.5] };
+const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
+function lyOpen(s) { LY.s = s; LY.sel = s.layers.length ? s.layers.length - 1 : -1; LY.drag = null; $("#lyName").value = s.name; $("#lyBg").value = s.bgc || "#000000"; lyFill(); openModal("#lyModal"); }
+function lyLayer() { return LY.s && LY.s.layers[LY.sel]; }
+function lyFillList() {
+  $("#lyList").innerHTML = LY.s.layers.map((L, i) => { const src = M.src.find((x) => x.id === L.src); return `<div class="lyr2${i === LY.sel ? " on" : ""}" data-i="${i}"><button data-a="eye" title="Show or hide">${L.show ? "👁" : "—"}</button><span class="nm">${i + 1}. ${src ? esc(src.name) : '<i>(no input)</i>'}</span><button data-a="up" title="Bring forward">▲</button><button data-a="down" title="Send backward">▼</button><button data-a="del" title="Remove">✕</button></div>`; }).join("") || '<div class="note" style="padding:8px">No inputs in this layout yet. Add one below.</div>';
+  $("#lyAddSel").innerHTML = lyPool().map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join("") || "<option value=''>No inputs yet</option>";
+}
+const LYF = { x: "x", y: "y", w: "w", h: "h", cl: "cl", ct: "ct", cr: "cr", cb: "cb", zoom: "zoom", px: "px", py: "py", bw: "bw", round: "round", op: "op" };
+function lyFillProps() {
+  const L = lyLayer(), box = $("#lyProps"); box.classList.toggle("off", !L); if (!L) return;
+  const r = (v) => Math.round(v * 10) / 10;
+  $("#lySrc").innerHTML = lyPool().map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join("") + '<option value="0">(none)</option>'; $("#lySrc").value = String(L.src);
+  $("#lyFit").value = L.fit; $("#lyBc").value = L.bc;
+  for (const k in LYF) { const el = $("#ly_" + k); if (el && document.activeElement !== el) el.value = r(L[LYF[k]]); }
+  $("#lyCropMode").classList.toggle("on", LY.crop);
+}
+function lyFill() { lyFillList(); lyFillProps(); }
+function lyEdit(k, v) { const L = lyLayer(); if (!L) return; L[k] = v; if (k === "w") L.w = clampN(L.w, 2, 200); if (k === "h") L.h = clampN(L.h, 2, 200); }
+for (const k in LYF) $("#ly_" + k).oninput = (e) => { lyEdit(LYF[k], +e.target.value || 0); };
+$("#lySrc").onchange = (e) => { const L = lyLayer(); if (L) { L.src = +e.target.value; lyFillList(); } };
+$("#lyFit").onchange = (e) => lyEdit("fit", e.target.value); $("#lyBc").oninput = (e) => lyEdit("bc", e.target.value);
+$("#lyName").oninput = (e) => { if (LY.s) { LY.s.name = e.target.value || "Layout"; renderSrc(); } };
+$("#lyBg").oninput = (e) => { if (LY.s) LY.s.bgc = e.target.value; };
+$("#lySnap").onchange = (e) => (LY.snap = e.target.checked); $("#lyCropMode").onclick = () => { LY.crop = !LY.crop; lyFillProps(); };
+$("#lyAdd").onclick = () => { const id = +$("#lyAddSel").value; if (!LY.s || !id) return toast("Add an input to the mixer first."); const n = LY.s.layers.length; LY.s.layers.push(newLayer(id, [10 + n * 4, 10 + n * 4, 40, 40])); LY.sel = LY.s.layers.length - 1; lyFill(); };
+$("#lyPresetGo").onclick = () => { if (!LY.s) return; if (LY.s.layers.length && !confirm("Replace the current arrangement with this preset?")) return; applyPreset(LY.s, $("#lyPreset").value); LY.sel = LY.s.layers.length - 1; lyFill(); };
+$("#lyList").addEventListener("click", (e) => {
+  const row = e.target.closest(".lyr2"); if (!row) return; const i = +row.dataset.i, a = e.target.closest("button") && e.target.closest("button").dataset.a, ls = LY.s.layers;
+  if (a === "eye") ls[i].show = !ls[i].show; else if (a === "up" && i < ls.length - 1) { [ls[i], ls[i + 1]] = [ls[i + 1], ls[i]]; LY.sel = i + 1; } else if (a === "down" && i > 0) { [ls[i], ls[i - 1]] = [ls[i - 1], ls[i]]; LY.sel = i - 1; }
+  else if (a === "del") { ls.splice(i, 1); LY.sel = Math.min(LY.sel, ls.length - 1); } else LY.sel = i;
+  lyFill();
+});
+// ----- mouse: move, resize and crop on the preview -----
+const lyPos = (e) => { const r = lyCv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, px: r.width / 100 }; };
+function lyHandleAt(L, p) { const tol = 9 / p.px; for (const [k, [fx, fy]] of Object.entries(LYH)) { if (Math.abs(p.x - (L.x + L.w * fx)) <= tol && Math.abs(p.y - (L.y + L.h * fy)) <= tol) return k; } return null; }
+function lySnapV(v, axis, skip) { if (!LY.snap) return v; const T = 1.2, c = [0, 50, 100]; LY.s.layers.forEach((o, i) => { if (i === skip || !o.show) return; if (axis === "x") c.push(o.x, o.x + o.w); else c.push(o.y, o.y + o.h); }); let best = v, d = T; for (const x of c) if (Math.abs(x - v) < d) { d = Math.abs(x - v); best = x; } return best; }
+lyCv.addEventListener("pointerdown", (e) => {
+  if (!LY.s) return; const p = lyPos(e), ls = LY.s.layers; try { lyCv.setPointerCapture(e.pointerId); } catch (err) {} let hit = -1, handle = null;
+  const sel = lyLayer(); if (sel) { handle = lyHandleAt(sel, p); if (handle) hit = LY.sel; }
+  if (hit < 0) for (let i = ls.length - 1; i >= 0; i--) { const L = ls[i]; if (L.show && p.x >= L.x && p.x <= L.x + L.w && p.y >= L.y && p.y <= L.y + L.h) { hit = i; break; } }
+  if (hit < 0) { LY.sel = -1; lyFill(); return; }
+  LY.sel = hit; const L = ls[hit]; LY.drag = { mode: handle ? "h" : "move", handle, sx: p.x, sy: p.y, o: { ...L } }; lyFill();
+});
+lyCv.addEventListener("pointermove", (e) => {
+  const p = lyPos(e), d = LY.drag, L = lyLayer();
+  if (!d || !L) { const sel = lyLayer(), h = sel && lyHandleAt(sel, p); lyCv.style.cursor = h ? (h === "n" || h === "s" ? "ns-resize" : h === "e" || h === "w" ? "ew-resize" : h === "nw" || h === "se" ? "nwse-resize" : "nesw-resize") : "move"; return; }
+  const dx = p.x - d.sx, dy = p.y - d.sy, o = d.o;
+  if (d.mode === "move") {
+    const nx = o.x + dx, ny = o.y + dy, sl = lySnapV(nx, "x", LY.sel), sr = lySnapV(nx + o.w, "x", LY.sel), st = lySnapV(ny, "y", LY.sel), sb = lySnapV(ny + o.h, "y", LY.sel);
+    L.x = Math.abs(sl - nx) <= Math.abs(sr - (nx + o.w)) && sl !== nx ? sl : sr !== nx + o.w ? sr - o.w : nx;
+    L.y = Math.abs(st - ny) <= Math.abs(sb - (ny + o.h)) && st !== ny ? st : sb !== ny + o.h ? sb - o.h : ny;
+  }
+  else {
+    const hd = d.handle; let x = o.x, y = o.y, w = o.w, h = o.h, cl = o.cl, cr = o.cr, ct = o.ct, cb = o.cb; const vis = (a, b) => 100 - a - b;
+    if (hd.includes("w")) { let nx = lySnapV(o.x + dx, "x", LY.sel); if (LY.crop) { const f = ((nx - o.x) / o.w) * vis(o.cl, o.cr); cl = clampN(o.cl + f, 0, 95 - o.cr); nx = o.x + ((cl - o.cl) / vis(o.cl, o.cr)) * o.w; } x = nx; w = o.w - (nx - o.x); }
+    if (hd.includes("e")) { let ne = lySnapV(o.x + o.w + dx, "x", LY.sel); if (LY.crop) { const f = ((o.x + o.w - ne) / o.w) * vis(o.cl, o.cr); cr = clampN(o.cr + f, 0, 95 - o.cl); ne = o.x + o.w - ((cr - o.cr) / vis(o.cl, o.cr)) * o.w; } w = ne - o.x; }
+    if (hd.includes("n")) { let ny = lySnapV(o.y + dy, "y", LY.sel); if (LY.crop) { const f = ((ny - o.y) / o.h) * vis(o.ct, o.cb); ct = clampN(o.ct + f, 0, 95 - o.cb); ny = o.y + ((ct - o.ct) / vis(o.ct, o.cb)) * o.h; } y = ny; h = o.h - (ny - o.y); }
+    if (hd.includes("s")) { let ns = lySnapV(o.y + o.h + dy, "y", LY.sel); if (LY.crop) { const f = ((o.y + o.h - ns) / o.h) * vis(o.ct, o.cb); cb = clampN(o.cb + f, 0, 95 - o.ct); ns = o.y + o.h - ((cb - o.cb) / vis(o.ct, o.cb)) * o.h; } h = ns - o.y; }
+    if (e.shiftKey && !LY.crop && o.w && o.h) { const ar = o.w / o.h; if (hd.length === 2 || hd === "e" || hd === "w") { h = w / ar; if (hd.includes("n")) y = o.y + o.h - h; } else w = h * ar; }
+    if (w >= 2 && h >= 2) Object.assign(L, { x, y, w, h, cl, cr, ct, cb });
+  }
+  lyFillProps();
+});
+const lyUp = () => { LY.drag = null; }; lyCv.addEventListener("pointerup", lyUp); lyCv.addEventListener("pointercancel", lyUp);
+$("#lyModal").addEventListener("keydown", (e) => {
+  const L = lyLayer(); if (!L || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const st = e.shiftKey ? 5 : 0.5;
+  if (e.key === "ArrowLeft") L.x -= st; else if (e.key === "ArrowRight") L.x += st; else if (e.key === "ArrowUp") L.y -= st; else if (e.key === "ArrowDown") L.y += st;
+  else if (e.key === "Delete") { LY.s.layers.splice(LY.sel, 1); LY.sel = Math.min(LY.sel, LY.s.layers.length - 1); lyFill(); } else return; e.preventDefault(); lyFillProps();
+});
+$("#lyModal").setAttribute("tabindex", "0");
+setInterval(() => { // the preview is the real picture, with the boxes drawn on top
+  if (!LY.s || $("#lyModal").hidden) return; const W = lyCv.width, H = lyCv.height; drawLayout(lyCtx, LY.s, W, H);
+  LY.s.layers.forEach((L, i) => { const sel = i === LY.sel, x = (W * L.x) / 100, y = (H * L.y) / 100, w = (W * L.w) / 100, h = (H * L.h) / 100; lyCtx.save(); lyCtx.lineWidth = sel ? 2 : 1; lyCtx.strokeStyle = sel ? "#ff9f1a" : "rgba(255,255,255,.55)"; lyCtx.setLineDash(sel ? [] : [5, 4]); lyCtx.strokeRect(x, y, w, h);
+    if (sel) { lyCtx.fillStyle = LY.crop ? "#ff4d5a" : "#ff9f1a"; for (const [fx, fy] of Object.values(LYH)) lyCtx.fillRect(x + w * fx - 5, y + h * fy - 5, 10, 10); } lyCtx.restore(); lyCtx.fillStyle = "rgba(0,0,0,.6)"; lyCtx.fillRect(x + 4, y + 4, 22, 18); lyCtx.fillStyle = "#fff"; lyCtx.font = "13px sans-serif"; lyCtx.fillText(String(i + 1), x + 11, y + 18); });
+}, 33);
+$("#lyDone").onclick = () => { closeModals(); LY.s = null; renderSrc(); };
+// ----- Add Input page and entry points -----
+$("#lyCreate").onclick = () => { const s = makeLayout($("#lyNew").value.trim() || "Layout", $("#lyNewPreset").value); closeModals(); lyOpen(s); };
+function layoutPane() { $("#lyNew").value = "Layout " + (M.src.filter((x) => x.kind === "layout").length + 1); $("#lyNewPreset").innerHTML = Object.entries(LY_PRESETS).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join(""); $("#lyPreset").innerHTML = $("#lyNewPreset").innerHTML; }
+layoutPane();
+M.layout = { create: makeLayout, open: lyOpen, draw: drawLayout, newLayer, presets: LY_PRESETS, state: LY, apply: applyPreset };
+
+
+/* ---------- Zoom: sign in and join inside the software, and use the meeting as an input ---------- */
+function zoomUrl(link, pwd) {
+  const t = (link || "").trim(); if (!t) return "https://zoom.us/signin";
+  const m = t.match(/zoom(?:gov)?\.(?:us|com)\/(?:j|wc\/join|wc|s)\/(\d{9,11})/i) || t.replace(/[\s-]/g, "").match(/^(\d{9,11})$/);
+  if (!m) return /^https:\/\/([\w-]+\.)*(zoom\.us|zoom\.com|zoomgov\.com)\//i.test(t) ? t : "https://zoom.us/signin";
+  const pw = (t.match(/[?&]pwd=([^&\s#]+)/) || [])[1] || (pwd || "").trim(); return `https://app.zoom.us/wc/${m[1]}/join${pw ? "?pwd=" + encodeURIComponent(pw) : ""}`;
+}
+async function addZoom(id, audio, name) {
+  const vstream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { mandatory: { chromeMediaSource: "desktop", chromeMediaSourceId: id, maxWidth: 1920, maxHeight: 1080, maxFrameRate: 30 } } });
+  const tracks = [...vstream.getVideoTracks()]; let sound = false;
+  if (audio) { // the computer's sound is captured through a screen source, then its picture is dropped
+    try { const scr = (await window.sai.sources()).find((x) => x.id.startsWith("screen")); const a = await navigator.mediaDevices.getUserMedia({ audio: { mandatory: { chromeMediaSource: "desktop" } }, video: { mandatory: { chromeMediaSource: "desktop", chromeMediaSourceId: scr.id, maxWidth: 160, maxHeight: 90, maxFrameRate: 1 } } }); a.getVideoTracks().forEach((t) => t.stop()); tracks.push(...a.getAudioTracks()); sound = a.getAudioTracks().length > 0; }
+    catch (e) { toast("The meeting's sound could not be captured. Computer sound capture works on Windows.", 8000); }
+  }
+  const el = document.createElement("video"); el.srcObject = vstream; el.muted = true; el.playsInline = true; await el.play();
+  const s = addSource(name || "Zoom", el, new MediaStream(tracks), "zoom"); s.zoomAud = !!audio; vstream.getVideoTracks()[0].onended = () => toast("The Zoom window was closed. Open Zoom again and add it as a new input.", 8000); return s;
+}
+M.addZoom = addZoom; M.zoomUrl = zoomUrl;
+if (!DESK) { $("#zoomDesk").hidden = true; $("#zoomWeb").hidden = false; }
+$("#zoomOpen").onclick = async () => { try { await window.sai.zoomOpen({ url: zoomUrl($("#zoomLink").value, $("#zoomPwd").value) }); toast("Zoom is open in its own window. Sign in or join there, then press “Use the Zoom window as an input”.", 8000); } catch (e) { toast("Zoom could not be opened: " + (e.message || e), 6000); } };
+$("#zoomSz").onchange = async (e) => { const [w, h] = e.target.value.split("x").map(Number); await window.sai.zoomSize(w, h); };
+$("#zoomAdd").onclick = async () => { try { const r = await window.sai.zoomOpen({ show: false }); await sleepMs(600); const [w, h] = $("#zoomSz").value.split("x").map(Number); await window.sai.zoomSize(w, h); await addZoom(r.id, $("#zoomAud").checked); closeModals(); } catch (e) { toast("Could not capture the Zoom window: " + (e.message || e), 7000); } };
+$("#zoomOff").onclick = async () => { await window.sai.zoomClose(); toast("The Zoom window was closed."); };
+if (window.sai && window.sai.onZoomClosed) window.sai.onZoomClosed(() => { if (M.src.some((s) => s.kind === "zoom")) toast("The Zoom window was closed. The Zoom input has stopped.", 7000); });
 
 /* ---------- online / offline indicator ---------- */
 
