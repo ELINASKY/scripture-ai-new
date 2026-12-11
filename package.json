@@ -1,12 +1,12 @@
 {
   "name": "scripture-ai-desktop",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "Church presentation software with automatic scripture detection",
   "author": "Scripture AI",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "test:e2e": "electron --no-sandbox e2e-ui.js && electron --no-sandbox e2e-io.js && electron --no-sandbox e2e-layout.js && electron --no-sandbox e2e-web.js && electron --no-sandbox e2e-new1.js && electron --no-sandbox e2e-new2.js && electron --no-sandbox e2e-para.js && electron --no-sandbox e2e-new3.js && electron --no-sandbox e2e-new4.js && electron --no-sandbox e2e-new5.js && electron --no-sandbox e2e-new6.js && FAKE_AUDIO=/tmp/voice.wav electron --no-sandbox e2e-voice.js",
+    "test:e2e": "electron --no-sandbox e2e-ui.js && electron --no-sandbox e2e-io.js && electron --no-sandbox e2e-layout.js && electron --no-sandbox e2e-web.js && electron --no-sandbox e2e-new1.js && electron --no-sandbox e2e-new2.js && electron --no-sandbox e2e-para.js && electron --no-sandbox e2e-new3.js && electron --no-sandbox e2e-new4.js && electron --no-sandbox e2e-new5.js && electron --no-sandbox e2e-new6.js && electron --no-sandbox e2e-new7.js && FAKE_AUDIO=/tmp/voice.wav electron --no-sandbox e2e-voice.js",
     "dist": "electron-builder --win nsis"
   },
   "build": {
@@ -34,7 +34,8 @@
       "!node_modules/@grandi/linux-x64/**",
       "node_modules/node-gyp-build/**/*",
       "windows.js",
-      "outputs.js"
+      "outputs.js",
+      "perf.js"
     ],
     "win": {
       "target": "nsis",
